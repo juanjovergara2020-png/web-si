@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseña tu proyecto · En construcción · Juanjo Vergara</title>
+<meta name="description" content="Diseña tu proyecto: herramienta gratuita de Juanjo Vergara para diseñar con tu IA, paso a paso, proyectos de transformación social con tu alumnado. En construcción.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!--
+  PANTALLA DE ENTRADA PROVISIONAL de «Diseña tu proyecto» (en construcción).
+  Elegida por el autor el 8 dic 2026 (opción «Sello»). Cuando la herramienta esté terminada,
+  esta página se sustituye por la portada real de la herramienta.
+  El año del sello se pone solo con el año en curso (script al final).
+-->
+<style>
+  :root { --rojo: #e60000; --tinta: #b8121a; --texto: #222; --gris: #6b6b6b; --linea: #e8e8e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--texto); font: 16px/1.55 Roboto, system-ui, sans-serif; }
+  a { color: var(--rojo); }
+  .pagina { position: relative; overflow: hidden; min-height: 100vh; padding: 28px max(5vw, 16px) 56px; }
+  .ancho { position: relative; max-width: 980px; margin: 0 auto; }
+  .volver { font-size: 14px; color: var(--gris); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .volver:hover { color: var(--rojo); }
+
+  /* Sello (matasellos) sobreimpreso: solo la onda de abajo pisa la T y la O de «PROYECTO» */
+  .sello { position: absolute; right: -45px; top: 4px; z-index: 3; width: 340px; height: 170px;
+           transform: rotate(-5deg); mix-blend-mode: multiply; pointer-events: none; }
+  .sello svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sello .anio { position: absolute; left: 65.5%; top: 75%; transform: translate(-50%, -50%); color: var(--tinta);
+                 font-size: 13px; font-weight: 700; letter-spacing: 3.4px; white-space: nowrap;
+                 filter: url(#tinta-sello); opacity: .95; }
+
+  .cabeza { position: relative; z-index: 2; text-align: center; padding-top: clamp(60px, 9vw, 110px); }
+  h1 { margin: 0; font-weight: 300; font-size: clamp(28px, 4.4vw, 42px); text-transform: uppercase;
+       letter-spacing: 5px; display: inline-block; transform: scaleY(1.2); }
+  .raya { width: 48px; height: 3px; background: var(--rojo); margin: 26px auto 0; }
+  .cabeza p { color: var(--gris); margin: 24px auto 0; max-width: 46ch; font-size: 17px; }
+
+  .bloques { position: relative; z-index: 2; max-width: 860px; margin: 60px auto 0; display: flex; gap: 28px; flex-wrap: wrap; }
+  .pronto { flex: 1 1 340px; border-top: 1px solid var(--linea); padding-top: 22px; }
+  .pronto h2 { margin: 0 0 14px; font-size: 13px; font-weight: 400; color: var(--gris); text-transform: uppercase; letter-spacing: 2px; }
+  .pronto p { margin: 0 0 10px; }
+  .pronto b { color: var(--rojo); font-weight: 500; }
+  .invita { flex: 1 1 340px; background: #f6f6f6; border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+  .invita .t { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.35; }
+  .invita .s { margin: 0; color: #555; }
+  .boton { align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px;
+           border-radius: 24px; background: var(--rojo); color: #fff; font-weight: 500; text-decoration: none; letter-spacing: .5px; }
+  .boton:hover { background: #b30000; }
+  :focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+
+  /* Móvil y tableta en vertical: el sello pasa encima del título, sin pisarlo */
+  @media (max-width: 760px) {
+    .sello { position: relative; right: auto; top: auto; margin: 14px auto -6px; width: 280px; height: 140px; transform: rotate(-5deg) translateX(-14%); }
+    .cabeza { padding-top: 24px; }
+    h1 { letter-spacing: 3px; }
+    .bloques { margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="ancho">
+    <a class="volver" href="/">← Volver a juanjovergara.com</a>
+  </div>
+
+  <div class="ancho">
+    <div class="sello" aria-hidden="true">
+      <svg viewBox="0 0 400 200">
+        <defs>
+          <filter id="tinta-sello" x="-6%" y="-10%" width="112%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="ondas"/>
+            <feDisplacementMap in="SourceGraphic" in2="ondas" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="borde"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="grano"/>
+            <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.4" result="mascara"/>
+            <feComposite in="borde" in2="mascara" operator="in"/>
+          </filter>
+        </defs>
+        <g filter="url(#tinta-sello)" fill="none" stroke="#b8121a" opacity="0.95">
+          <path d="M4 72 q14 -10 28 0 t28 0 t28 0 t28 0" stroke-width="4"/>
+          <path d="M0 94 q14 -10 28 0 t28 0 t28 0 t28 0" stroke-width="4"/>
+          <path d="M4 116 q14 -10 28 0 t28 0 t28 0 t28 0" stroke-width="4"/>
+          <path d="M10 138 q14 -10 28 0 t28 0 t28 0 t28 0" stroke-width="4"/>
+          <ellipse cx="262" cy="100" rx="132" ry="88" stroke-width="7"/>
+          <ellipse cx="262" cy="100" rx="119" ry="76" stroke-width="2"/>
+          <line x1="170" y1="70" x2="354" y2="70" stroke-width="1.6"/>
+          <line x1="170" y1="132" x2="354" y2="132" stroke-width="1.6"/>
+          <g fill="#b8121a" stroke="none" font-family="Roboto, system-ui, sans-serif" text-anchor="middle">
+            <text x="262" y="56" font-size="12" font-weight="700" letter-spacing="3">DISEÑA TU PROYECTO</text>
+            <text x="262" y="92" font-size="15" font-weight="700" letter-spacing="6">EN</text>
+            <text x="262" y="122" font-size="25" font-weight="700" textLength="196" lengthAdjust="spacingAndGlyphs">CONSTRUCCIÓN</text>
+          </g>
+        </g>
+      </svg>
+      <span class="anio" id="anio">· 2026 ·</span>
+    </div>
+  </div>
+
+  <header class="cabeza">
+    <h1>Diseña tu proyecto</h1>
+    <div class="raya"></div>
+    <p>Diseña con tu IA, paso a paso, un proyecto de transformación social con tu alumnado.</p>
+  </header>
+
+  <main class="bloques">
+    <section class="pronto">
+      <h2>Muy pronto podrás</h2>
+      <p><b>·</b> Diseñar tu proyecto fase a fase, con tu IA.</p>
+      <p><b>·</b> Guardarlo en tu ordenador, no en internet.</p>
+      <p><b>·</b> Evaluar a tu alumnado con rúbricas.</p>
+    </section>
+    <section class="invita">
+      <p class="t">¿Ideas? ¿Quieres probarla o colaborar?</p>
+      <p class="s">Escríbeme y te cuento cómo va.</p>
+      <a class="boton" href="/#contacto">Contacta</a>
+    </section>
+  </main>
+</div>
+<script>
+  // El año del sello: siempre el año en curso
+  document.getElementById('anio').textContent = '· ' + new Date().getFullYear() + ' ·';
+</script>
+</body>
+</html>
