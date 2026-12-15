@@ -1,6 +1,96 @@
 [
   {
+    "tipo": "curso",
+    "id": "oei-aprendizaje-basado-en-proyectos",
+    "titulo": "El Aprendizaje Basado en Proyectos: la metodología ideal para educar a los nuevos ciudadanos globales",
+    "quien": "OEI · México",
+    "editorial": "Organización de Estados Iberoamericanos · desde 2022",
+    "portada": "cursos/oei-aprendizaje-basado-en-proyectos.jpg",
+    "resumen": "<p>Curso en línea y gratuito para docentes, equipos directivos y asesores. Recorre las fases, las herramientas y la evaluación de un proyecto, y las une a la educación para la ciudadanía global.</p>",
+    "autoria": "Con la colaboración de Gabriela Rodríguez Blanco (módulos 2 y 3)",
+    "contenido": [
+      "El ABP como metodología para educar nuevos ciudadanos globales",
+      "Objetivos de Desarrollo Sostenible y Agenda 2030",
+      "Educación para la ciudadanía global",
+      "El enfoque del ABP: ver la realidad y comprometerse",
+      "¿Para qué es útil el ABP?",
+      "¿Qué debe tener un proyecto para cambiar las escuelas?",
+      "Fases en el desarrollo de un proyecto",
+      "Herramientas útiles",
+      "La evaluación en el ABP"
+    ],
+    "enlaces": [
+      {
+        "texto": "Ir al curso ↗",
+        "url": "https://cursos.aprende.gob.mx/courses/course-v1:OEI+EABE26044X+2026_04/about"
+      }
+    ]
+  },
+  {
+    "tipo": "curso",
+    "id": "detonantes-situaciones-de-aprendizaje",
+    "titulo": "Detonantes en situaciones de aprendizaje",
+    "quien": "Junta de Andalucía · Jaén",
+    "editorial": "Junta de Andalucía · Jaén",
+    "portada": "cursos/detonantes-situaciones-de-aprendizaje.jpg",
+    "resumen": "<p>Curso sobre situaciones de aprendizaje: cómo encontrar el detonante que pone en marcha un proyecto en el aula.</p>"
+  },
+  {
+    "tipo": "curso",
+    "id": "metodologias-activas",
+    "titulo": "Las metodologías activas: ¿cómo llevar la innovación a tu aula?",
+    "quien": "Universidad Pontificia de Salamanca",
+    "editorial": "Universidad Pontificia de Salamanca · Cátedra de Formación en la Práctica Álvaro Marchesi · 2017",
+    "portada": "cursos/metodologias-activas.jpg",
+    "resumen": "<p>Tu aula y tu alumnado son los ejes del cambio, y las metodologías activas, las herramientas para hacerlo realidad.</p>",
+    "autoria": "Dirigido por Álvaro Marchesi y Juan José Vergara",
+    "contenido": [
+      "¿Por qué las metodologías activas?",
+      "Características de las metodologías activas",
+      "Herramientas para una metodología activa",
+      "¿Cómo incorporo las distintas metodologías activas a mi proyecto?"
+    ],
+    "enlaces": [
+      {
+        "texto": "Leer el manual",
+        "pdf": "articulos/las-metodologias-activas.pdf",
+        "titulo": "Las metodologías activas: ¿cómo llevar la innovación a tu aula?",
+        "meta": "Universidad Pontificia de Salamanca · Cátedra de Formación en la Práctica Álvaro Marchesi · 2017"
+      }
+    ]
+  },
+  {
+    "tipo": "curso",
+    "id": "herramientas-aula-mentor",
+    "titulo": "Herramientas para el aprendizaje en educación formal y no formal: el enfoque de proyectos",
+    "quien": "INTEF · Aula Mentor",
+    "editorial": "Ministerio de Educación · Colección Aula Mentor · 2016",
+    "portada": "cursos/herramientas-aula-mentor.jpg",
+    "resumen": "<p>Una visión de conjunto sobre cómo llevar el enfoque de proyectos a cualquier ámbito educativo: una escuela, una asociación, un programa de actividades extraescolares…</p>",
+    "contenido": [
+      "Los avances recientes en las teorías del aprendizaje",
+      "Cómo se diseña y se desarrolla un proyecto, paso a paso",
+      "Evaluación, participación y tecnología"
+    ],
+    "enlaces": [
+      {
+        "texto": "Ver el manual ↗",
+        "url": "https://www.libreria.educacion.gob.es/libro/herramientas-para-el-aprendizaje-en-educacion-formal-y-no-formal-el-enfoque-de-proyectos_182975/"
+      }
+    ]
+  },
+  {
+    "tipo": "curso",
+    "id": "sm-chile-aprendizaje-basado-en-proyectos",
+    "titulo": "El Aprendizaje Basado en Proyectos",
+    "quien": "SM Chile",
+    "editorial": "SM Chile",
+    "portada": "cursos/sm-chile-aprendizaje-basado-en-proyectos.jpg",
+    "resumen": "<p>Curso para docentes que enseña, de manera práctica, a llevar el enfoque de proyectos al aula.</p>"
+  },
+  {
     "tipo": "libro",
+    "id": "aprendo-porque-quiero",
     "titulo": "Aprendo porque quiero",
     "subtitulo": "El Aprendizaje Basado en Proyectos (ABP), paso a paso",
     "editorial": "SM · Biblioteca de Innovación Educativa",
@@ -152,6 +242,7 @@
   },
   {
     "tipo": "libro",
+    "id": "narrar-el-aprendizaje",
     "titulo": "Narrar el aprendizaje",
     "subtitulo": "La fuerza del relato en el Aprendizaje Basado en Proyectos (ABP)",
     "editorial": "SM · Biblioteca de Innovación Educativa",
@@ -268,6 +359,7 @@
   },
   {
     "tipo": "libro",
+    "id": "un-aula-un-proyecto",
     "titulo": "Un aula, un proyecto",
     "subtitulo": "El ABP y la nueva educación a partir de 2020",
     "editorial": "Narcea",
@@ -414,6 +506,7 @@
   },
   {
     "tipo": "libro",
+    "id": "las-tareas-escolares",
     "titulo": "Las tareas escolares después de la escuela",
     "rol": "Capítulo",
     "editorial": "Consejo Escolar de la Comunidad de Madrid",
@@ -509,6 +602,7 @@
   },
   {
     "tipo": "libro",
+    "id": "herramientas-para-el-aprendizaje",
     "titulo": "Herramientas para el aprendizaje en educación formal y no formal",
     "subtitulo": "El enfoque de proyectos",
     "editorial": "Ministerio de Educación · Colección Aula Mentor",
@@ -525,6 +619,7 @@
   },
   {
     "tipo": "libro",
+    "id": "miradas-que-educan",
     "titulo": "Miradas que educan",
     "subtitulo": "Diálogos sobre educación y justicia social",
     "autoria": "Juan José Vergara y F. Javier Murillo (coords.)",
@@ -670,6 +765,7 @@
   },
   {
     "tipo": "libro",
+    "id": "pacto-educativo-global",
     "titulo": "Pacto Educativo Global",
     "subtitulo": "Una educación de, con y para todos. Luces para el camino",
     "autoria": "Juan Antonio Ojeda, Manuel Jesús Ceballos y Beatriz Ramírez (coords.)",
@@ -688,6 +784,7 @@
   },
   {
     "tipo": "libro",
+    "id": "design-for-change",
     "titulo": "Design for Change",
     "subtitulo": "Un movimiento educativo para cambiar el mundo",
     "autoria": "Prólogo de Howard Gardner",
@@ -1481,34 +1578,7 @@
   },
   {
     "tipo": "articulo",
-    "grupo": "prologos",
-    "titulo": "Prólogo a «Ámbitos para el aprendizaje», de Coral Elizondo",
-    "revista": "Prólogo",
-    "año": "2020",
-    "resumen": "Hace algunos milenios el centro de la educación era una hoguera.",
-    "pdf": "articulos/prologo-a-ambitos-para-el-aprendizaje-de-coral-elizondo-2020.pdf"
-  },
-  {
-    "tipo": "articulo",
-    "grupo": "prologos",
-    "titulo": "Prólogo a «ABP. Preguntas reales, respuestas reales», de Cooper y Murphy",
-    "revista": "Prólogo",
-    "año": "2024",
-    "resumen": "Hace años sabemos que el aprendizaje basado en proyectos no es simplemente una moda educativa.",
-    "pdf": "articulos/prologo-a-abp-preguntas-reales-respuestas-reales-de-cooper-y-2024.pdf"
-  },
-  {
-    "tipo": "articulo",
-    "grupo": "prologos",
-    "titulo": "Prólogo al libro de María Esther Basurto",
-    "revista": "Prólogo",
-    "año": "2021",
-    "resumen": "Leer el trabajo de la María Esther Basurto ha provocado en mi, decenas de imágenes que han recorrido mi vida como aprendiz y también como docente.",
-    "pdf": "articulos/prologo-al-libro-de-maria-esther-basurto-2021.pdf"
-  },
-  {
-    "tipo": "articulo",
-    "grupo": "prologos",
+    "grupo": "revistas",
     "titulo": "Prólogo sobre los Centros de Profesores",
     "revista": "Prólogo",
     "año": "2025",
@@ -2087,49 +2157,66 @@
     "titulo": "Libros sobre ABP en castellano",
     "autor": "Educación 3.0",
     "resumen": "Libros para descubrirlo todo sobre el ABP. Funcionan a modo de guía y en ellos se explica cómo aplicar esta metodología en el aula, paso a paso.",
-    "enlace": "https://www.educaciontrespuntocero.com/libros/libros-abp/"
+    "enlace": "https://www.educaciontrespuntocero.com/libros/libros-abp/",
+    "corto": "Libros para descubrirlo todo sobre el ABP: guías para aplicar esta metodología en el aula, paso a paso.",
+    "apa": "Educación 3.0. (s. f.). <i>Libros sobre ABP en castellano</i>."
   },
   {
     "tipo": "lectura",
     "titulo": "Investigación-acción y aprendizaje basado en proyectos. Una revisión bibliográfica",
     "autor": "Ana María Botella Nicolás y Pablo Ramos Ramos",
     "resumen": "En el aprendizaje basado en proyectos (ABP) el alumnado construye un artefacto final mediante el empleo de estrategias de investigación.",
-    "enlace": "https://www.scielo.org.mx/scielo.php?pid=S0185-26982019000100127&script=sci_arttext"
+    "enlace": "https://www.scielo.org.mx/scielo.php?pid=S0185-26982019000100127&script=sci_arttext",
+    "corto": "En el ABP el alumnado construye un artefacto final mediante estrategias de investigación.",
+    "apa": "Botella Nicolás, A. M., y Ramos Ramos, P. (2019). Investigación-acción y aprendizaje basado en proyectos. Una revisión bibliográfica. <i>Perfiles Educativos, 41</i>(163), 127-141."
   },
   {
     "tipo": "lectura",
     "titulo": "Paulo Freire",
     "autor": "Wikipedia",
     "resumen": "Freire elaboró una propuesta de alfabetización cuyo principio básico era: La lectura del mundo precede a la lectura de la palabra.",
-    "enlace": "https://es.wikipedia.org/wiki/Paulo_Freire#Alfabetizaci%C3%B3n_cr%C3%ADtica"
+    "enlace": "https://es.wikipedia.org/wiki/Paulo_Freire#Alfabetizaci%C3%B3n_cr%C3%ADtica",
+    "corto": "La lectura del mundo precede a la lectura de la palabra: la propuesta de alfabetización crítica de Freire.",
+    "apa": "Paulo Freire. (s. f.). En <i>Wikipedia, la enciclopedia libre</i>."
   },
   {
     "tipo": "lectura",
     "titulo": "Ciencia postdigital y educación",
     "autor": "Jandric, P et al.",
     "resumen": "Hemos dejado de pertenecer a un mundo donde la tecnología digital y los medios de comunicación están separados. Este hecho ha inspirado el surgimiento de un nuevo concepto: ‘lo postdigital’",
-    "enlace": "https://revistascientificas.us.es/index.php/Communiars/article/view/12727"
+    "enlace": "https://revistascientificas.us.es/index.php/Communiars/article/view/12727",
+    "corto": "Ya no vivimos en un mundo donde la tecnología digital y los medios estén separados de lo demás.",
+    "apa": "Jandrić, P., Knox, J., Besley, T., Ryberg, T., Suoranta, J., y Hayes, S. (2019). Ciencia postdigital y educación. <i>Communiars. Revista de Imagen, Artes y Educación Crítica y Social, 2</i>, 11-21."
   },
   {
     "tipo": "lectura",
     "titulo": "Aprendizaje de las ciencias basado en proyectos: del contexto a la acción",
     "autor": "Neus Sanmartí y Conxita Márquez · Ápice. Revista de Educación Científica, 2017",
     "resumen": "Cómo diseñar proyectos de ciencias que parten de un contexto real y desembocan en una acción, sin perder de vista las ideas clave de la ciencia.",
-    "enlace": "https://ddd.uab.cat/pub/artpub/2017/179937/apice_a2017v1n1p3.pdf"
+    "enlace": "https://ddd.uab.cat/pub/artpub/2017/179937/apice_a2017v1n1p3.pdf",
+    "corto": "Cómo diseñar proyectos de ciencias que parten de un contexto real y desembocan en una acción.",
+    "apa": "Sanmartí, N., y Márquez, C. (2017). Aprendizaje de las ciencias basado en proyectos: del contexto a la acción. <i>Ápice. Revista de Educación Científica, 1</i>(1), 3-16.",
+    "pdf_directo": true
   },
   {
     "tipo": "lectura",
     "titulo": "Aprendizaje basado en proyectos: una experiencia universitaria",
     "autor": "Purificación Toledo y José Manuel Sánchez · Profesorado, 2018",
     "resumen": "Una experiencia de innovación con ABP en la formación de futuros docentes: cómo se planificó, se desarrolló y se evaluó en la universidad.",
-    "enlace": "https://digibug.ugr.es/bitstream/handle/10481/53157/66383-205811-1-PB.pdf?sequence=1&isAllowed=y"
+    "enlace": "https://digibug.ugr.es/bitstream/handle/10481/53157/66383-205811-1-PB.pdf?sequence=1&isAllowed=y",
+    "corto": "Una experiencia con ABP en la formación de futuros docentes: planificación, desarrollo y evaluación.",
+    "apa": "Toledo, P., y Sánchez, J. M. (2018). Aprendizaje basado en proyectos: una experiencia universitaria. <i>Profesorado. Revista de Currículum y Formación de Profesorado, 22</i>(2), 471-491.",
+    "pdf_directo": true
   },
   {
     "tipo": "lectura",
     "titulo": "Un acercamiento al aprendizaje basado en proyectos, cien años después de «The Project Method», de W. H. Kilpatrick",
     "autor": "Luis Torrego y Rafael A. Méndez (coords.) · REIFOP, 2018",
     "resumen": "Monográfico que celebra el centenario del ensayo de Kilpatrick y reúne investigación sobre el ABP, un campo con más experiencias que estudios científicos.",
-    "enlace": "https://revistas.um.es/reifop/article/download/328301/228331/1118471"
+    "enlace": "https://revistas.um.es/reifop/article/download/328301/228331/1118471",
+    "corto": "Monográfico por el centenario del ensayo de Kilpatrick, con investigación sobre el ABP.",
+    "apa": "Torrego, L., y Méndez, R. A. (Coords.). (2018). Un acercamiento al aprendizaje basado en proyectos, cien años después de «The Project Method», de W. H. Kilpatrick [Monográfico]. <i>Revista Electrónica Interuniversitaria de Formación del Profesorado, 21</i>(2).",
+    "pdf_directo": true
   },
   {
     "tipo": "lectura",
@@ -2137,7 +2224,9 @@
     "traduccion": "Reflexiones sobre el décimo aniversario del Gold Standard PBL",
     "autor": "John Larmer · PBLWorks, 2025",
     "resumen": "Origen y evolución del modelo Gold Standard PBL y de sus siete elementos esenciales de diseño de proyectos, diez años después.",
-    "enlace": "https://www.pblworks.org/blog/reflections-gold-standard-pbls-10th-anniversary"
+    "enlace": "https://www.pblworks.org/blog/reflections-gold-standard-pbls-10th-anniversary",
+    "corto": "Origen y evolución del modelo Gold Standard PBL y de sus siete elementos esenciales, diez años después.",
+    "apa": "Larmer, J. (2025). <i>Reflections on Gold Standard PBL’s 10th anniversary</i>. PBLWorks."
   },
   {
     "tipo": "lectura",
@@ -2145,7 +2234,9 @@
     "traduccion": "Una revisión de la investigación sobre el aprendizaje basado en proyectos",
     "autor": "John W. Thomas · Autodesk Foundation, 2000",
     "resumen": "La revisión clásica de la investigación sobre ABP en primaria y secundaria: definición, fundamentos, eficacia y retos de su puesta en práctica.",
-    "enlace": "https://www.pblworks.org/research/research-review-research-project-based-learning"
+    "enlace": "https://www.pblworks.org/research/research-review-research-project-based-learning",
+    "corto": "La revisión clásica sobre ABP en primaria y secundaria: definición, fundamentos, eficacia y retos.",
+    "apa": "Thomas, J. W. (2000). <i>A review of research on project-based learning</i>. Autodesk Foundation."
   },
   {
     "tipo": "lectura",
@@ -2153,7 +2244,9 @@
     "traduccion": "Aprendizaje basado en proyectos: una revisión de la literatura",
     "autor": "Barbara Condliffe y otros · MDRC, 2017",
     "resumen": "Actualiza la revisión de Thomas: principios del ABP, dificultades para aplicarlo y lo que se sabe de su eficacia, que califica de prometedora pero no probada.",
-    "enlace": "https://www.mdrc.org/work/publications/project-based-learning"
+    "enlace": "https://www.mdrc.org/work/publications/project-based-learning",
+    "corto": "Principios del ABP, dificultades para aplicarlo y lo que se sabe de su eficacia.",
+    "apa": "Condliffe, B., et al. (2017). <i>Project-based learning: A literature review</i>. MDRC."
   },
   {
     "tipo": "lectura",
@@ -2161,6 +2254,128 @@
     "traduccion": "Aprendizaje basado en proyectos: revisión de la investigación",
     "autor": "Edutopia",
     "resumen": "Resumen práctico de lo que dice la investigación sobre el ABP: resultados de aprendizaje, componentes que funcionan y buenas prácticas por materias.",
-    "enlace": "https://www.edutopia.org/pbl-Research-learning-outcomes"
+    "enlace": "https://www.edutopia.org/pbl-Research-learning-outcomes",
+    "corto": "Lo que dice la investigación sobre el ABP: resultados, componentes que funcionan y buenas prácticas.",
+    "apa": "Edutopia. (s. f.). <i>Project-based learning research review</i>."
+  },
+  {
+    "tipo": "prologo",
+    "id": "el-enfoque-integrado-en-educacion",
+    "titulo": "El enfoque integrado en educación",
+    "subtitulo": "¿Qué dimensiones tiene tu aula?",
+    "autoria": "Carmen Sánchez y Mª Luisa Ariza (coords.)",
+    "editorial": "Narcea",
+    "año": "2026",
+    "portada": "prologos/el-enfoque-integrado-en-educacion.jpg",
+    "participacion": "<p>Escribo uno de los dos prólogos; el otro es de Begoña Ibarrola. Te invito a leerlos en la obra.</p>",
+    "resumen": "<p>Un grupo de docentes reúne años de formación y de reflexión conjunta sobre su propia práctica, dentro y fuera del aula.</p><p>El resultado es una propuesta que une los fundamentos de la acción educativa con pautas y ejemplos para llevarlos a clase. Su imagen es un acordeón: los elementos se integran de forma coherente y flexible.</p>",
+    "enlaces": [
+      {
+        "texto": "Visitar la obra en la editorial ↗",
+        "url": "https://narceaediciones.es/es/educacion-hoy/1751-el-enfoque-integrado-en-educacion-9788427733725.html"
+      }
+    ]
+  },
+  {
+    "tipo": "prologo",
+    "id": "aprendizaje-basado-en-proyectos-cooper-murphy",
+    "titulo": "Aprendizaje basado en proyectos",
+    "subtitulo": "Preguntas y respuestas reales. Cómo abordar el ABP y la investigación",
+    "autoria": "Ross Cooper y Erin Murphy",
+    "editorial": "SM · Biblioteca de Innovación Educativa",
+    "año": "2024",
+    "portada": "prologos/aprendizaje-basado-en-proyectos-cooper-murphy.jpg",
+    "participacion": "<p>Escribo la presentación de la edición en español (p. 9).</p>",
+    "resumen": "<p>Una guía práctica que responde a las preguntas que se hacen los docentes cuando llevan los proyectos a sus clases: cómo estructurar la experiencia, cómo evaluar, cómo reunirse con el alumnado, cómo manejar el caos o cómo empezar.</p><p>Creatividad, espacios flexibles, sentido crítico, cooperación y autoevaluación se combinan para que el alumnado comprenda mejor los contenidos trabajando en contextos reales.</p>",
+    "enlaces": [
+      {
+        "texto": "Leer mi presentación",
+        "pdf": "articulos/prologo-a-abp-preguntas-reales-respuestas-reales-de-cooper-y-2024.pdf",
+        "titulo": "Mi presentación de «Aprendizaje basado en proyectos»",
+        "meta": "SM · Biblioteca de Innovación Educativa · 2024"
+      },
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Aprendizaje-basado-proyectos-respuestas-investigaci%C3%B3n/dp/8411821838"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://tienda.grupo-sm.com/producto/aprendizaje-basado-en-proyectos/"
+      }
+    ]
+  },
+  {
+    "tipo": "prologo",
+    "id": "el-aula-viva",
+    "titulo": "El aula viva",
+    "subtitulo": "Mediación de los aprendizajes para todos en educación básica",
+    "autoria": "María Esther Basurto López",
+    "editorial": "Autoridad Educativa Federal en la Ciudad de México",
+    "año": "2022",
+    "portada": "prologos/el-aula-viva.jpg",
+    "participacion": "<p>Escribo el prólogo.</p>",
+    "resumen": "<p>La autora mira el aprendizaje como un proceso que se construye en la atención al otro y a su diferencia, con la inclusión como marco.</p><p>El libro apoya la formación de quienes serán docentes en las escuelas normales de México. Propone trabajar por proyectos, con un aula entendida como espacio vivo en el que colaboran alumnado, docentes, familias y comunidad.</p>",
+    "enlaces": [
+      {
+        "texto": "Leer mi prólogo",
+        "pdf": "articulos/prologo-al-libro-de-maria-esther-basurto-2021.pdf",
+        "titulo": "Mi prólogo de «El aula viva»",
+        "meta": "Autoridad Educativa Federal en la Ciudad de México · 2022"
+      },
+      {
+        "texto": "Descargar el libro ↗",
+        "url": "https://www.fomentoeditorialaefcm.mx/index.php/aefcm/catalog/book/7"
+      }
+    ]
+  },
+  {
+    "tipo": "prologo",
+    "id": "ambitos-para-el-aprendizaje",
+    "titulo": "Ámbitos para el aprendizaje",
+    "subtitulo": "Una propuesta interdisciplinar",
+    "autoria": "Coral Elizondo",
+    "editorial": "Octaedro · Recursos educativos",
+    "año": "2020",
+    "portada": "prologos/ambitos-para-el-aprendizaje.jpg",
+    "participacion": "<p>Escribo el prólogo.</p>",
+    "resumen": "<p>¿Tiene sentido seguir dividiendo la educación en disciplinas? Coral Elizondo propone trabajar por ámbitos, con un currículo integrado y un enfoque competencial.</p><p>Se apoya en la neurociencia, la psicología cognitiva y la didáctica, y se dirige a docentes de todas las etapas y a estudiantes universitarios.</p>",
+    "enlaces": [
+      {
+        "texto": "Leer mi prólogo",
+        "pdf": "articulos/prologo-a-ambitos-para-el-aprendizaje-de-coral-elizondo-2020.pdf",
+        "titulo": "Mi prólogo de «Ámbitos para el aprendizaje»",
+        "meta": "Octaedro · Recursos educativos · 2020"
+      },
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/%C3%A1mbitos-para-Aprendizaje-interdisciplinar-educativos/dp/8418348801"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://octaedro.com/libro/ambitos-para-el-aprendizaje/"
+      }
+    ]
+  },
+  {
+    "tipo": "prologo",
+    "id": "educar-para-ser",
+    "titulo": "Educar para ser",
+    "subtitulo": "El reto de acompañar en busca de sentido",
+    "autoria": "José Blas García y Francisco Riquelme",
+    "editorial": "SM · Biblioteca de Innovación Educativa",
+    "año": "2020",
+    "portada": "prologos/educar-para-ser.jpg",
+    "participacion": "<p>Escribo el prólogo. Te invito a leerlo en la obra.</p>",
+    "resumen": "<p>Obra coral de un grupo de docentes en ejercicio que entienden la educación como una acción transformadora en lo social, lo comunitario y lo personal.</p><p>Quince reflexiones sobre un papel docente que consiste menos en enseñar y más en crear las condiciones para que cada persona aprenda y encuentre su propio proyecto de vida.</p>",
+    "enlaces": [
+      {
+        "texto": "Visitar la obra en la editorial ↗",
+        "url": "https://www.ppc-editorial.com/libro/educar-para-ser"
+      },
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Educar-para-ser-Biblioteca-Innovaci%C3%B3n/dp/8413184738"
+      }
+    ]
   }
 ]

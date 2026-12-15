@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Publicaciones | Juanjo Vergara</title>
-<meta name="description" content="Libros, artículos y lecturas de Juanjo Vergara sobre el enfoque de proyectos, metodologías activas y educación.">
+<meta name="description" content="Cursos, libros, artículos, prólogos y lecturas de Juanjo Vergara sobre el enfoque de proyectos, metodologías activas y educación.">
 <meta property="og:title" content="Publicaciones | Juanjo Vergara">
-<meta property="og:description" content="Libros, artículos y lecturas sobre enfoque de proyectos, metodologías activas y educación.">
+<meta property="og:description" content="Cursos, libros, artículos, prólogos, lecturas y podcast sobre enfoque de proyectos, metodologías activas y educación.">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,11 +16,9 @@
     --color-rojo-claro: #d65a47;
     --header-height: 70px;
     --font-principal: 'Roboto', sans-serif;
-    --bg-libros: #fdfaf4;
-    --bg-articulos: #f4f4f4;
-    --bg-lecturas: #fcf9eb;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font-family: var(--font-principal); color: var(--color-text); background: #fff; line-height: 1.6; }
 
 
@@ -29,40 +27,59 @@
   .titulo-seccion { font-weight: 300; font-size: 42px; color: var(--color-accent); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 5px; }
   .intro { color: #666; margin: 0 0 45px; font-size: 16px; }
 
-  .grid-publicaciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; align-items: start; }
-  .columna { border-radius: 16px; padding: 22px 20px 26px; }
-  .columna.libros { background: var(--bg-libros); }
-  .columna.articulos { background: var(--bg-articulos); }
-  .columna.lecturas { background: var(--bg-lecturas); }
-  .columna-titulo { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--color-rojo-claro); margin: 0 0 20px; }
-  .contador { font-size: 12px; font-weight: 500; color: #999; letter-spacing: 0; }
-  .lista-fichas { display: flex; flex-direction: column; gap: 16px; }
+  .rejilla-bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .bloque { display: flex; flex-direction: column; border-radius: 16px; padding: 26px 26px 28px; scroll-margin-top: 90px; }
+  .bloque.ancho-2 { grid-column: span 2; }
+  .bloque.ancho-3 { grid-column: span 3; }
+  #cursos { background: #f1ebe4; }
+  #libros { background: #fdf8ec; }
+  #articulos { background: #f3f3f3; }
+  #prologos { background: #e9eef0; }
+  #lecturas { background: #fbf5dc; }
+  #podcast { background: #fbe6dc; }
+  .bloque h2 { margin: 0 0 18px; font-size: 24px; font-weight: 300; line-height: 1.2; color: #d40000; }
+  .bloque h2 button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
+  .bloque h2 .rotulo { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .bloque h2 small { font-size: 15px; color: #5f5f5f; font-weight: 400; }
+  .bloque h2 small i { display: none; font-style: normal; }
+  .minis, .flecha { display: none; }
+  .interior { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .entrada { margin: -10px 0 20px; max-width: 70ch; font-size: 16px; color: #444; }
 
-  /* Filtros, buscador y «Ver más» de la columna Artículos */
-  .herramientas { display: flex; gap: 8px; align-items: center; margin: -6px 0 16px; }
-  .buscador { flex: 1; min-width: 0; padding: 9px 14px; border: 1px solid #ddd; border-radius: 22px; font: inherit; font-size: 14px; background: #fff; }
-  .buscador:focus, .tipo:focus { outline: none; border-color: var(--color-rojo-claro); box-shadow: 0 0 0 3px rgba(214,90,71,0.15); }
-  .tipo { flex: 0 1 auto; min-width: 0; max-width: 55%; text-overflow: ellipsis; padding: 9px 30px 9px 14px; border: 1px solid #ddd; border-radius: 22px; font: inherit; font-size: 14px; color: #333; cursor: pointer;
-    -webkit-appearance: none; appearance: none;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
-  .tipo.activo { border-color: var(--color-rojo-claro); background-color: #fdf0f0; color: #a3402f; font-weight: 500; }
-  .aviso-filtro { font-size: 12px; color: #777; margin: -6px 0 14px; }
-  .aviso-filtro button { border: none; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--color-rojo-claro); cursor: pointer; }
-  .ver-mas { margin-top: 16px; width: 100%; padding: 11px; border: 1.5px dashed #ccc; border-radius: 10px; background: transparent; font: inherit; font-size: 13px; font-weight: 700; color: #666; cursor: pointer; }
-  .ver-mas:hover { border-color: var(--color-rojo-claro); color: var(--color-rojo-claro); }
-  .sin-resultados { font-size: 14px; color: #888; padding: 10px 2px; }
+  /* Portadas (cursos, libros y prólogos) */
+  .portadas { display: grid; gap: 22px 20px; }
+  #col-curso, #col-prologo { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #col-libro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .portada { display: flex; flex-direction: column; gap: 10px; padding: 0; border: 0; background: none; font: inherit; line-height: 1.3; color: inherit; text-align: left; cursor: pointer; }
+  .portada img { width: 100%; height: auto; aspect-ratio: 17 / 24; object-fit: cover; object-position: top; border-radius: 5px; background: #fff; box-shadow: 0 5px 14px rgba(0,0,0,.2); transition: transform .25s ease, box-shadow .25s ease; }
+  .portada:hover img, .portada:focus-visible img { transform: translateY(-4px) scale(1.03); box-shadow: 0 14px 28px rgba(0,0,0,.26); }
+  .portada b { display: block; font-size: 14px; color: #1a1a1a; }
+  .portada small { display: block; margin-top: 3px; font-size: 13px; color: #5f5f5f; }
 
-  /* Fichas: sombra suave y crecen un poco al pasar el ratón */
-  .ficha { background: #fff; border-radius: 12px; padding: 18px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: transform .25s ease, box-shadow .25s ease; border: none; text-align: left; font: inherit; color: inherit; width: 100%; }
-  .ficha:hover, .ficha:focus-visible { transform: scale(1.03); box-shadow: 0 12px 28px rgba(0,0,0,0.14); outline: none; }
-  .ficha h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #111; line-height: 1.3; }
-  .ficha .meta { font-size: 12px; color: #888; }
-  .ficha .traduccion, .web-info .traduccion { font-size: 13px; color: #666; font-style: italic; margin: -2px 0 6px; line-height: 1.35; }
-  .ficha p { margin: 8px 0 0; font-size: 13px; color: #555; line-height: 1.45; }
-  .ficha .accion { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--color-rojo-claro); }
-  .ficha-libro { display: flex; gap: 14px; align-items: center; }
-  .ficha-libro img { width: 64px; height: 92px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); flex-shrink: 0; }
-  .ficha .rol { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #999; margin-bottom: 4px; }
+  /* Filas (artículos, lecturas y podcast) */
+  .fila { display: block; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid rgba(0,0,0,.1); background: none; font: inherit; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; }
+  .fila b { display: block; font-size: 15px; font-weight: 500; color: #1a1a1a; }
+  .fila small { display: block; margin-top: 3px; font-size: 13px; color: #5f5f5f; }
+  .fila:hover b { color: #d40000; }
+  .paginas { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; font-size: 14px; color: #444; }
+  .paginas button { width: 44px; height: 44px; border: 1px solid #c9c4bc; border-radius: 50%; background: #fff; color: #1a1a1a; font: inherit; font-size: 18px; cursor: pointer; }
+  .paginas button:hover { border-color: #d40000; color: #d40000; }
+  .buscador, .tipo { width: 100%; height: 44px; margin: 0 0 10px; padding: 0 16px; border: 1px solid #cfcac2; border-radius: 22px; background: #fff; font: inherit; font-size: 16px; color: #1a1a1a; }
+  .tipo { padding-right: 34px; font-size: 14px; cursor: pointer; -webkit-appearance: none; appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  .tipo.activo { border-color: var(--color-rojo-claro); background-color: #fdf0f0; color: #a3402f; }
+  .sin-resultados { font-size: 14px; color: #5f5f5f; padding: 10px 2px; }
+
+  /* Podcast */
+  .podcast { display: grid; grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+  .podcast > img { width: 230px; height: 230px; border-radius: 10px; display: block; box-shadow: 0 5px 14px rgba(0,0,0,.14); }
+  .podcast .nombre { margin: 0 0 10px; font-size: 28px; font-weight: 300; line-height: 1.2; color: #d40000; }
+  .podcast p { margin: 0 0 18px; max-width: 44ch; font-size: 16px; line-height: 1.5; color: #444; }
+  .episodio { display: flex; gap: 12px; }
+  .episodio svg { flex: none; margin-top: 3px; }
+  #podcast h2 { display: none; }
+
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1b6fc2; outline-offset: 2px; }
 
   /* ── VENTANAS (modales) con fondo borroso ── */
   .modal { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; background: rgba(20,20,20,0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 20px; }
@@ -71,32 +88,34 @@
   .btn-cerrar { position: absolute; top: 14px; right: 14px; z-index: 5; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.95); font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); color: #444; }
   .btn-cerrar:hover { color: var(--color-accent); }
 
-  /* Libro: ficha que se da la vuelta */
-  .libro-escena { position: relative; width: min(440px, 92vw); height: min(640px, 84vh); perspective: 1600px; }
-  .libro-tarjeta { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
-  .libro-tarjeta.girada { transform: rotateY(180deg); }
-  .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
-  .cara.frente { display: flex; align-items: center; justify-content: center; background: #f6f3ee; cursor: pointer; }
-  .cara.frente img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .pista { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.6); color: #fff; font-size: 12px; padding: 6px 14px; border-radius: 20px; white-space: nowrap; pointer-events: none; }
-  .cara.dorso { transform: rotateY(180deg); padding: 30px 30px 24px; display: flex; flex-direction: column; }
-  .dorso h2 { margin: 0 50px 2px 0; font-size: 24px; line-height: 1.2; color: #111; }
-  .dorso .subtitulo { font-size: 14px; color: #555; margin-bottom: 4px; }
-  .dorso .autoria { font-size: 13px; color: #666; font-style: italic; margin-bottom: 4px; }
-  .dorso .meta { color: #888; font-size: 13px; margin-bottom: 16px; }
-  .participacion { background: #fdf6ee; border-left: 3px solid var(--color-rojo-claro); border-radius: 6px; padding: 10px 14px; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #444; }
-  .participacion .etiqueta { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-rojo-claro); margin-bottom: 4px; }
-  .dorso .texto .participacion p { margin: 0; }
-  .dorso .texto { flex: 1; overflow-y: auto; font-size: 15px; color: #444; line-height: 1.65; padding-right: 6px; }
-  .dorso .texto p { margin: 0 0 12px; }
-  .dorso .botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  .dorso .botones .enlace-libro { padding: 8px 12px; font-size: 12px; }
-  .indice { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  .indice li { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px dotted #e2e2e2; }
-  .indice li.n1 { font-weight: 700; color: #222; margin-top: 6px; }
-  .indice li.n2 { padding-left: 16px; color: #555; }
-  .indice .tit { flex: 1; }
-  .indice .pag { color: #999; font-variant-numeric: tabular-nums; font-weight: 400; }
+  /* Ficha grande: portada a la izquierda y texto a la derecha */
+  .ficha-grande { position: relative; width: 100%; max-width: 1060px; max-height: 100%; overflow: auto; background: #fff; border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.35); animation: crecer .35s cubic-bezier(.2,.8,.2,1); }
+  @keyframes crecer { from { transform: scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ficha-grande .btn-cerrar { position: sticky; float: right; top: 12px; right: auto; margin: 12px 12px -56px 0; width: 44px; height: 44px; background: #f1f1f1; }
+  .ficha-dentro { display: grid; grid-template-columns: minmax(300px, 38%) minmax(0, 1fr); min-height: min(560px, 80vh); }
+  .ficha-izq { background: #f6f3ee; padding: 34px; border-radius: 16px 0 0 16px; }
+  .ficha-izq img { display: block; width: 100%; max-width: 330px; margin: 0 auto; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+  .ficha-enlaces { display: flex; flex-direction: column; gap: 10px; max-width: 330px; margin: 22px auto 0; }
+  .ficha-enlaces .btn { justify-content: center; min-height: 44px; padding: 4px 14px; font-size: 14px; line-height: 1.3; text-align: center; background: #fff; color: #333; border: 1px solid #cfc8bd; }
+  .ficha-enlaces .btn:hover { background: #f1ece4; }
+  .ficha-enlaces .btn:first-child { background: #e60000; border-color: #e60000; color: #fff; }
+  .ficha-enlaces .btn:first-child:hover { background: #b30000; }
+  .ficha-der { padding: 34px 38px 38px; }
+  .ficha-der h2 { margin: 0 50px 8px 0; font-size: 30px; font-weight: 700; line-height: 1.15; color: #111; }
+  .ficha-der h3 { margin: 22px 0 0; font-size: 16px; color: #111; }
+  .ficha-rol { margin: 0 50px 6px 0; font-size: 14px; font-weight: 700; color: #b3402e; }
+  .ficha-sub { margin: 0 0 8px; font-size: 17px; line-height: 1.4; color: #444; }
+  .ficha-autoria { margin: 0 0 4px; font-size: 14px; color: #555; }
+  .ficha-meta { margin: 0 0 20px; font-size: 14px; color: #5f5f5f; }
+  .ficha-texto p { margin: 0 0 14px; max-width: 66ch; font-size: 16px; line-height: 1.65; color: #333; }
+  .participacion { margin: 0 0 20px; padding: 14px 18px; border-radius: 10px; background: #fdf1ec; }
+  .participacion b { display: block; font-size: 13px; color: #b3402e; }
+  .ficha-texto .participacion p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .indice { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; line-height: 1.4; }
+  .indice li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px dotted #ccc; color: #444; }
+  .indice li.n1 { font-weight: 700; color: #222; }
+  .indice li.n2 { padding-left: 16px; }
+  .indice .pag { color: #5f5f5f; font-weight: 400; }
   .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; letter-spacing: .3px; font-family: inherit; }
   .btn-rojo { background: var(--color-accent); color: #fff; }
   .btn-rojo:hover { background: #b30000; }
@@ -131,16 +150,46 @@
   .sim { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg,#fafafa 0 12px,#f2f2f2 12px 24px); color: #888; font-size: 14px; text-align: center; padding: 20px; }
 
 
-  /* ── MÓVIL ── */
+  /* ── MÓVIL: seis líneas que se abren de una en una ── */
   @media (max-width: 900px) {
-    .grid-publicaciones { grid-template-columns: minmax(0, 1fr); }
-    .titulo-seccion { font-size: 28px; letter-spacing: 3px; }
-    .main-container { padding: 0 16px; margin-top: 30px; }
+    .main-container { margin: 0; padding: 0; }
+    .titulo-seccion { margin: 0; padding: 22px 20px 18px; font-size: 27px; letter-spacing: 3px; line-height: 1.2; }
+    .intro, .solo-pc { display: none; }
+    .rejilla-bloques { display: block; }
+    .bloque { display: block; padding: 0; border-radius: 0; border-bottom: 1px solid rgba(0,0,0,.1); scroll-margin-top: 70px; }
+    .bloque h2, #podcast h2 { display: block; margin: 0; }
+    .bloque h2 button { align-items: center; min-height: 92px; padding: 0 20px; cursor: pointer; }
+    .bloque h2 .rotulo { display: block; min-width: 0; }
+    .bloque h2 small { display: block; margin-top: 2px; font-size: 14px; color: #555; }
+    .bloque h2 small i { display: inline; }
+    .minis { display: flex; }
+    .minis img { width: 40px; height: 57px; object-fit: cover; object-position: top; border-radius: 3px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.28); margin-left: -14px; }
+    .minis img:first-child { margin-left: 0; }
+    #podcast .minis img { width: 57px; }
+    .flecha { display: block; flex: none; transition: transform .25s; }
+    .abierto .flecha { transform: rotate(180deg); }
+    .abierto .minis { display: none; }
+    .interior { display: none; padding: 0 20px 20px; }
+    .abierto .interior { display: block; }
+    .entrada { display: none; }
+    #cursos .interior, #libros .interior, #prologos .interior { padding: 0; }
+    .portadas { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 22px; }
+    .portada { flex: 0 0 138px; scroll-snap-align: start; scroll-margin-left: 20px; }
+    .portada img { height: 195px; aspect-ratio: auto; }
+    .podcast { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-bottom: 4px; }
+    .podcast > img { width: 112px; height: 112px; }
+    .podcast .nombre { font-size: 17px; font-weight: 700; color: #1a1a1a; }
+    .podcast p { display: none; }
+    .episodios { grid-column: span 2; }
     .visor { width: 100%; height: 90vh; }
-    .modal { padding: 10px; }
-    .cara.dorso { padding: 24px 20px 20px; }
+    .modal { padding: 12px; }
+    .ficha-dentro { display: block; }
+    .ficha-izq { padding: 26px 20px 22px; border-radius: 16px 16px 0 0; }
+    .ficha-izq img { max-width: 190px; }
+    .ficha-der { padding: 24px 20px 28px; }
+    .ficha-der h2 { margin-right: 0; font-size: 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { .libro-tarjeta, .ficha { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -153,43 +202,83 @@
 
 <main class="main-container">
   <h1 class="titulo-seccion">Publicaciones</h1>
-  <p class="intro">Libros, artículos, lecturas y podcast sobre enfoque de proyectos, metodologías activas y educación.</p>
+  <p class="intro">Cursos, libros, artículos, prólogos, lecturas y podcast sobre enfoque de proyectos, metodologías activas y educación.</p>
 
-  <div class="grid-publicaciones">
-    <section class="columna libros"><h2 class="columna-titulo">Libros <span class="contador" id="n-libro"></span></h2><div class="lista-fichas" id="col-libro"></div></section>
-    <section class="columna articulos"><h2 class="columna-titulo">Artículos <span class="contador" id="n-articulo"></span></h2>
-      <div class="herramientas">
-        <input type="search" class="buscador" id="buscar-articulo" placeholder="Buscar…" aria-label="Buscar en los artículos">
-        <select class="tipo" id="tipo-articulo" aria-label="Tipo de artículo"></select>
+  <div class="rejilla-bloques">
+    <section class="bloque ancho-3" id="cursos">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-cursos"><span class="rotulo"><span>Cursos<span class="solo-pc"> publicados</span></span> <small><span id="n-curso"></span><i> cursos online</i></small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-cursos">
+        <p class="entrada">Cinco cursos online con todos sus materiales: módulos, textos y actividades. Los escribí para instituciones de España y de otros países.</p>
+        <div class="portadas" id="col-curso"></div>
       </div>
-      <p class="aviso-filtro" id="aviso-articulo" hidden></p>
-      <div class="lista-fichas" id="col-articulo"></div>
-      <button class="ver-mas" id="ver-mas-articulo" hidden></button>
     </section>
-    <section class="columna lecturas"><h2 class="columna-titulo">Lecturas <span class="contador" id="n-lectura"></span></h2><div class="lista-fichas" id="col-lectura"></div></section>
+    <section class="bloque ancho-2" id="libros">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-libros"><span class="rotulo"><span>Libros</span> <small><span id="n-libro"></span><i> libros</i></small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-libros">
+        <div class="portadas" id="col-libro"></div>
+      </div>
+    </section>
+    <section class="bloque" id="articulos">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-articulos"><span class="rotulo"><span>Artículos</span> <small><span id="n-articulo"></span><i> artículos</i></small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-articulos">
+        <input type="search" class="buscador" id="buscar-articulo" placeholder="Buscar un artículo" aria-label="Buscar un artículo">
+        <select class="tipo" id="tipo-articulo" aria-label="Tipo de artículo"></select>
+        <div id="col-articulo"></div>
+        <div class="paginas" id="pag-articulo"><button type="button" aria-label="Anteriores">‹</button><span aria-live="polite"></span><button type="button" aria-label="Siguientes">›</button></div>
+      </div>
+    </section>
+    <section class="bloque ancho-2" id="prologos">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-prologos"><span class="rotulo"><span>Prólogos</span> <small><span id="n-prologo"></span><i> prólogos</i></small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-prologos">
+        <div class="portadas" id="col-prologo"></div>
+      </div>
+    </section>
+    <section class="bloque" id="lecturas">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-lecturas"><span class="rotulo"><span>Lecturas</span> <small><span id="n-lectura"></span><i> lecturas que recomiendo</i></small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-lecturas">
+        <div id="col-lectura"></div>
+        <div class="paginas" id="pag-lectura"><button type="button" aria-label="Anteriores">‹</button><span aria-live="polite"></span><button type="button" aria-label="Siguientes">›</button></div>
+      </div>
+    </section>
+    <section class="bloque ancho-3" id="podcast">
+      <h2><button type="button" aria-expanded="false" aria-controls="dentro-podcast"><span class="rotulo"><span>Podcast</span> <small>Pirómanos de la educación</small></span><span class="minis" aria-hidden="true"></span><svg class="flecha" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      <div class="interior" id="dentro-podcast">
+        <div class="podcast">
+          <img src="/podcast/piromanos-portada-700.jpg" alt="Pirómanos de la educación: una cerilla encendida sobre un pupitre" loading="lazy" width="230" height="230">
+          <div>
+            <div class="nombre"><span class="solo-pc">Podcast: </span>Pirómanos de la educación</div>
+            <p>Conversaciones breves para encender preguntas sobre educación. Marcos y Esther, cada episodio un tema.</p>
+            <a class="btn btn-rojo" href="https://open.spotify.com/show/1kmZgWtiVO2jNUEQEwO5iu" target="_blank" rel="noopener">Escuchar el podcast</a>
+          </div>
+          <div class="episodios">
+            <a class="fila episodio" href="https://open.spotify.com/episode/0u8xr30XhOTh3KZQMvMdYH" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#e60000"/></svg><b>El día de reflexión</b></a>
+            <a class="fila episodio" href="https://open.spotify.com/episode/3lpE7Zsq6cCcs2j4NadA02" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#e60000"/></svg><b>Las metodologías activas en educación que me interesan</b></a>
+            <a class="fila episodio" href="https://open.spotify.com/episode/2NpypzXRhlEFRa5RGoxlp5" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#e60000"/></svg><b>Aprendizaje basado en proyectos: cómo construir una aventura</b></a>
+            <a class="fila episodio" href="https://open.spotify.com/episode/6mmx3tEe4eNj0rQ3bHeyiI" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#e60000"/></svg><b>Lo público tiene que ser comunitario</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
 
-<!-- Ventana de LIBRO -->
-<div class="modal" id="modal-libro" role="dialog" aria-modal="true" aria-label="Libro" onclick="if(event.target===this) cerrarTodo()">
-  <div class="libro-escena">
+<!-- FICHA grande: libro, curso o prólogo -->
+<div class="modal" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo" onclick="if(event.target===this) cerrarTodo()">
+  <div class="ficha-grande">
     <button class="btn-cerrar" onclick="cerrarTodo()" aria-label="Cerrar">×</button>
-    <div class="libro-tarjeta" id="libro-tarjeta">
-      <div class="cara frente" onclick="girarLibro()" role="button" tabindex="0" aria-label="Dar la vuelta para ver el resumen">
-        <img id="libro-portada" src="" alt="">
-        <span class="pista">Pulsa la portada para ver el resumen</span>
-      </div>
-      <div class="cara dorso">
-        <h2 id="libro-titulo"></h2>
-        <div class="subtitulo" id="libro-subtitulo"></div>
-        <div class="autoria" id="libro-autoria"></div>
-        <div class="meta" id="libro-meta"></div>
-        <div class="texto" id="libro-texto"></div>
-        <div class="botones" id="libro-botones">
-          <button class="btn btn-rojo" id="btn-indice" onclick="alternarIndice()">Ver índice</button>
-          <button class="btn btn-claro" onclick="girarLibro()">↺ Ver portada</button>
-        </div>
+    <div class="ficha-dentro">
+      <div class="ficha-izq"><img id="ficha-portada" src="data:," alt=""><div class="ficha-enlaces" id="ficha-enlaces"></div></div>
+      <div class="ficha-der">
+        <p class="ficha-rol" id="ficha-rol"></p>
+        <h2 id="ficha-titulo"></h2>
+        <p class="ficha-sub" id="ficha-sub"></p>
+        <p class="ficha-autoria" id="ficha-autoria"></p>
+        <p class="ficha-meta" id="ficha-meta"></p>
+        <div class="ficha-texto" id="ficha-texto"></div>
+        <button type="button" class="btn btn-claro" id="btn-indice" onclick="alternarIndice()" aria-expanded="false">Ver índice</button>
+        <h3 id="ficha-contiene">Qué contiene</h3>
+        <ul class="indice" id="ficha-indice"></ul>
       </div>
     </div>
   </div>
@@ -235,30 +324,35 @@
 <script>
 {
 /* Los datos están en publicaciones.json (en esta misma carpeta).
-   Para añadir un libro, artículo o lectura basta con añadir una ficha a ese archivo. */
+   Para añadir un curso, libro, artículo, prólogo o lectura basta con añadir una ficha a ese archivo.
+   Cada curso, libro y prólogo tiene su dirección propia: /publicaciones/#id-de-la-ficha */
 const VISTA_PREVIA = window.VISTA_PREVIA === true;   // solo para la vista previa en Claude
 const ES_MOVIL = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 
-let libroActual = null;
-let mostrandoIndice = false;
+const PEQUENA = window.matchMedia('(max-width: 900px)');
+const ROLES = { curso: 'Curso online', prologo: 'Prólogo' };
+let fichas = [];
+let vuelta = null;                                  // lo que se pulsó, para volver a ello al cerrar
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function crearFicha(item) {
-  const f = document.createElement('button');
-  f.className = 'ficha' + (item.tipo === 'libro' ? ' ficha-libro' : '');
-  if (item.tipo === 'libro') {
-    f.innerHTML = `<img src="${esc(item.portada)}" alt="">
-      <div>${item.rol ? `<span class="rol">${esc(item.rol)}</span>` : ''}<h3>${esc(item.titulo)}</h3><div class="meta">${esc(item.editorial)} · ${esc(item.año)}</div><span class="accion">Ver libro →</span></div>`;
-    f.onclick = () => abrirLibro(item);
-  } else if (item.tipo === 'articulo') {
-    f.innerHTML = `<h3>${esc(item.titulo)}</h3><div class="meta">${esc([item.revista, item.año].filter(Boolean).join(' · '))}</div>${item.resumen ? `<p>${esc(item.resumen)}</p>` : ''}<span class="accion">Leer artículo →</span>`;
-    f.onclick = () => abrirArticulo(item);
-  } else {
-    f.innerHTML = `<h3>${esc(item.titulo)}</h3>${item.traduccion ? `<div class="traduccion">(${esc(item.traduccion)})</div>` : ''}<div class="meta">${esc(item.autor)}</div>${item.resumen ? `<p>${esc(item.resumen)}</p>` : ''}<span class="accion">Abrir lectura →</span>`;
-    f.onclick = () => abrirWeb(item);
-  }
-  return f;
+/* Portada pulsable de un curso, libro o prólogo */
+function crearPortada(item) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'portada';
+  const pie = { curso: item.quien, libro: item.año, prologo: (item.autoria || '').replace(' (coords.)', '') }[item.tipo];
+  b.innerHTML = `<img src="${esc(item.portada)}" alt="" loading="lazy" width="340" height="480"><span><b>${esc(item.titulo)}</b><small>${esc(pie)}</small></span>`;
+  b.onclick = () => abrirFicha(item);
+  return b;
+}
+/* Línea de un artículo o una lectura */
+function crearFila(item) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'fila';
+  const meta = item.tipo === 'articulo' ? [item.revista, item.año].filter(Boolean).join(' · ') : item.autor;
+  b.innerHTML = `<b>${esc(item.titulo)}</b><small>${esc(meta)}</small>`;
+  b.onclick = () => item.tipo === 'articulo' ? abrirArticulo(item) : abrirWeb(item);
+  return b;
 }
 
 async function cargar() {
@@ -266,28 +360,90 @@ async function cargar() {
   try {
     datos = window.DATOS || await (await fetch('publicaciones.json', { cache: 'no-cache' })).json();
   } catch (e) {
-    document.querySelector('.grid-publicaciones').insertAdjacentHTML('beforebegin', '<p>No se han podido cargar las publicaciones. Prueba a recargar la página.</p>');
+    document.querySelector('.rejilla-bloques').insertAdjacentHTML('beforebegin', '<p style="padding:0 20px">No se han podido cargar las publicaciones. Prueba a recargar la página.</p>');
     console.error('Error en publicaciones.json:', e);
     return;
   }
-  const n = { libro: 0, articulo: 0, lectura: 0 };
-  datos.forEach(item => {
-    n[item.tipo] = (n[item.tipo] || 0) + 1;
-    if (item.tipo === 'articulo') return;            // los artículos se pintan con filtros
-    const col = document.getElementById('col-' + item.tipo);
-    if (col) col.appendChild(crearFicha(item));
+  const de = tipo => datos.filter(d => d.tipo === tipo);
+  fichas = datos.filter(d => d.id);
+  ['curso', 'libro', 'articulo', 'prologo', 'lectura'].forEach(t => { document.getElementById('n-' + t).textContent = de(t).length; });
+  [['curso', 'cursos'], ['libro', 'libros'], ['prologo', 'prologos']].forEach(([t, bloque]) => {
+    const lista = de(t);
+    document.getElementById('col-' + t).append(...lista.map(crearPortada));
+    document.querySelector('#' + bloque + ' .minis').innerHTML = lista.slice(0, 3).map(x => `<img src="${esc(x.portada)}" alt="" loading="lazy">`).join('');
   });
-  Object.keys(n).forEach(t => { const el = document.getElementById('n-' + t); if (el) el.textContent = n[t]; });
-  iniciarArticulos(datos.filter(d => d.tipo === 'articulo'));
+  document.querySelector('#podcast .minis').innerHTML = '<img src="/podcast/piromanos-portada-700.jpg" alt="" loading="lazy">';
+  iniciarArticulos(de('articulo'));
+  iniciarLecturas(de('lectura'));
+  irADireccion();
+  cargarEpisodios();
 }
 
-/* ARTÍCULOS: filtros por tipo, buscador y «Ver más» (8 cada vez), de más reciente a más antiguo */
+/* Los cuatro últimos episodios del podcast salen de contenido/podcast.json */
+async function cargarEpisodios() {
+  try {
+    const lista = (await (await fetch('/contenido/podcast.json')).json()).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 4);
+    if (!lista.length) return;
+    const icono = document.querySelector('.episodio svg').outerHTML;
+    document.querySelector('.episodios').innerHTML = lista.map(e => `<a class="fila episodio" href="${esc(e.spotify)}" target="_blank" rel="noopener">${icono}<b>${esc(e.titulo)}</b></a>`).join('');
+  } catch (e) { /* se queda la lista escrita en la página */ }
+}
+
+/* En el móvil cada apartado es una línea: se abre uno y se cierran los demás */
+function abrirBloque(id, forzar) {
+  document.querySelectorAll('.bloque').forEach(b => {
+    const abierto = b.id === id && (forzar || !b.classList.contains('abierto'));
+    b.classList.toggle('abierto', abierto);
+    b.querySelector('h2 button').setAttribute('aria-expanded', abierto);
+  });
+}
+document.querySelectorAll('.bloque').forEach(b => {
+  b.querySelector('h2 button').onclick = () => {
+    if (!PEQUENA.matches) return;
+    abrirBloque(b.id);
+    if (b.classList.contains('abierto') && b.getBoundingClientRect().top < 70) b.scrollIntoView();
+  };
+});
+function ajustarTitulos() { document.querySelectorAll('.bloque h2 button').forEach(b => { b.tabIndex = PEQUENA.matches ? 0 : -1; }); }
+PEQUENA.addEventListener('change', () => { ajustarTitulos(); pintarArticulos(); });
+ajustarTitulos();
+
+/* Direcciones directas: #libros abre el apartado y #miradas-que-educan abre la ficha */
+const BLOQUE_DE = { curso: 'cursos', libro: 'libros', prologo: 'prologos' };
+function irADireccion() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const item = fichas.find(f => f.id === id);
+  const bloque = document.getElementById(item ? BLOQUE_DE[item.tipo] : id);
+  if (!bloque || !bloque.classList.contains('bloque')) return;
+  abrirBloque(bloque.id, true);
+  bloque.scrollIntoView();
+  if (item) abrirFicha(item);
+}
+window.addEventListener('hashchange', irADireccion);
+
+/* Pinta una página de una lista, con flechas para pasar a las demás */
+function paginar(tipo, lista, estado, cuantas) {
+  const total = Math.max(1, Math.ceil(lista.length / cuantas));
+  estado.pagina = (estado.pagina + total) % total;
+  const desde = estado.pagina * cuantas;
+  const trozo = lista.slice(desde, desde + cuantas);
+  document.getElementById('col-' + tipo).replaceChildren(...trozo.map(crearFila));
+  const caja = document.getElementById('pag-' + tipo);
+  caja.hidden = !lista.length; caja.style.display = lista.length ? '' : 'none';
+  caja.querySelector('span').textContent = `${desde + 1} a ${desde + trozo.length} de ${lista.length}`;
+  const [antes, despues] = caja.querySelectorAll('button');
+  antes.onclick = () => { estado.pagina--; paginar(tipo, lista, estado, cuantas); };
+  despues.onclick = () => { estado.pagina++; paginar(tipo, lista, estado, cuantas); };
+}
+function iniciarLecturas(lista) { paginar('lectura', lista, { pagina: 0 }, 3); }
+
+/* ARTÍCULOS: buscador, filtro por tipo y páginas, de más reciente a más antiguo */
 const GRUPOS = [
   ['todos', 'Todos'], ['escuela', 'Periódico Escuela'], ['prensa', 'Prensa y columnas'],
   ['revistas', 'Revistas y libros'], ['blog', 'Blog'], ['prologos', 'Prólogos'], ['entrevistas', 'Entrevistas']
 ];
-const POR_PAGINA = 8;
-const estadoArt = { grupo: 'todos', texto: '', mostrar: POR_PAGINA, lista: [] };
+const estadoArt = { grupo: 'todos', texto: '', pagina: 0, lista: [] };
 const normalizar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 function iniciarArticulos(lista) {
@@ -300,103 +456,94 @@ function iniciarArticulos(lista) {
     o.value = id; o.textContent = `${nombre} (${total})`;
     sel.appendChild(o);
   });
-  sel.addEventListener('change', () => { elegirTipo(sel.value); });
-  document.getElementById('buscar-articulo').addEventListener('input', e => {
-    estadoArt.texto = normalizar(e.target.value.trim()); estadoArt.mostrar = POR_PAGINA; pintarArticulos();
+  sel.addEventListener('change', () => {
+    estadoArt.grupo = sel.value; estadoArt.pagina = 0;
+    sel.classList.toggle('activo', sel.value !== 'todos');
+    pintarArticulos();
   });
-  document.getElementById('ver-mas-articulo').onclick = () => { estadoArt.mostrar += POR_PAGINA; pintarArticulos(); };
+  document.getElementById('buscar-articulo').addEventListener('input', e => {
+    estadoArt.texto = normalizar(e.target.value.trim()); estadoArt.pagina = 0; pintarArticulos();
+  });
   pintarArticulos();
 }
-
-function elegirTipo(id) {
-  estadoArt.grupo = id; estadoArt.mostrar = POR_PAGINA;
-  const sel = document.getElementById('tipo-articulo');
-  sel.value = id; sel.classList.toggle('activo', id !== 'todos');
-  pintarArticulos();
-}
-
 function pintarArticulos() {
-  const col = document.getElementById('col-articulo');
+  if (!estadoArt.lista.length) return;
   const visibles = estadoArt.lista.filter(a =>
     (estadoArt.grupo === 'todos' || a.grupo === estadoArt.grupo) &&
     (!estadoArt.texto || normalizar([a.titulo, a.revista, a.resumen, a.año].join(' ')).includes(estadoArt.texto)));
-  col.innerHTML = '';
-  visibles.slice(0, estadoArt.mostrar).forEach(a => col.appendChild(crearFicha(a)));
-  if (!visibles.length) col.innerHTML = '<p class="sin-resultados">No hay artículos que coincidan con la búsqueda.</p>';
-  const resto = visibles.length - estadoArt.mostrar;
-  const boton = document.getElementById('ver-mas-articulo');
-  boton.hidden = resto <= 0;
-  boton.textContent = `Ver más (${resto} más)`;
-  const aviso = document.getElementById('aviso-articulo');
-  if (estadoArt.grupo === 'todos') { aviso.hidden = true; aviso.innerHTML = ''; }
-  else {
-    const nombre = (GRUPOS.find(g => g[0] === estadoArt.grupo) || [, ''])[1];
-    aviso.hidden = false;
-    aviso.innerHTML = `Mostrando ${Math.min(estadoArt.mostrar, visibles.length)} de ${visibles.length} · ${esc(nombre)} · <button type="button">Ver todos</button>`;
-    aviso.querySelector('button').onclick = () => elegirTipo('todos');
-  }
+  paginar('articulo', visibles, estadoArt, PEQUENA.matches ? 4 : 8);
+  if (!visibles.length) document.getElementById('col-articulo').innerHTML = '<p class="sin-resultados">No hay artículos que coincidan con la búsqueda.</p>';
 }
 
-function abrir(id) { document.getElementById(id).classList.add('abierta'); document.body.style.overflow = 'hidden'; }
+function abrir(id) {
+  const m = document.getElementById(id);
+  if (!document.querySelector('.modal.abierta')) vuelta = document.activeElement;
+  m.classList.add('abierta'); document.body.style.overflow = 'hidden';
+  m.querySelector('.btn-cerrar').focus({ preventScroll: true });
+}
 function cerrarTodo() {
   document.querySelectorAll('.modal').forEach(m => m.classList.remove('abierta'));
   document.getElementById('doc-cuerpo').innerHTML = '';
   document.body.style.overflow = '';
+  if (fichas.some(f => '#' + f.id === location.hash)) history.replaceState(null, '', location.pathname);
+  if (vuelta && vuelta.isConnected) vuelta.focus({ preventScroll: true });
+  vuelta = null;
 }
 
-/* LIBROS: portada → (clic) resumen → índice */
-function abrirLibro(item) {
-  libroActual = item;
-  document.getElementById('libro-tarjeta').classList.remove('girada');
-  const img = document.getElementById('libro-portada');
+/* FICHA GRANDE de un curso, libro o prólogo */
+function abrirFicha(item) {
+  const poner = (id, texto) => { const e = document.getElementById('ficha-' + id); e.textContent = texto || ''; e.hidden = !texto; };
+  const img = document.getElementById('ficha-portada');
   img.src = item.portada; img.alt = 'Portada de ' + item.titulo;
-  document.getElementById('libro-titulo').textContent = item.titulo;
-  document.getElementById('libro-subtitulo').textContent = item.subtitulo || '';
-  const autoria = document.getElementById('libro-autoria');
-  autoria.textContent = item.autoria || ''; autoria.style.display = item.autoria ? '' : 'none';
-  document.getElementById('libro-meta').textContent = item.editorial + ' · ' + item.año;
-  mostrarResumen();
-  document.getElementById('btn-indice').style.display = (item.indice && item.indice.length) ? '' : 'none';
-  pintarEnlacesLibro(item);
-  abrir('modal-libro');
+  poner('rol', item.rol || ROLES[item.tipo]);
+  poner('titulo', item.titulo);
+  poner('sub', item.subtitulo);
+  poner('autoria', item.autoria);
+  poner('meta', [item.editorial, item.año].filter(Boolean).join(' · '));
+  const cabecera = item.tipo === 'prologo' ? 'Mi prólogo' : 'Mi participación';
+  document.getElementById('ficha-texto').innerHTML =     // estos textos los escribe Juanjo (admiten <p>)
+    (item.participacion ? `<div class="participacion"><b>${cabecera}</b>${item.participacion}</div>` : '') + (item.resumen || '');
+  const lineas = item.contenido ? item.contenido.map((t, i) => ({ t: `${i + 1}. ${t}`, n: 0 })) : (item.indice || []);
+  document.getElementById('ficha-indice').innerHTML = lineas.map(l => `<li class="n${l.n}"><span>${esc(l.t)}</span><span class="pag">${esc(l.p)}</span></li>`).join('');
+  document.getElementById('ficha-contiene').hidden = !item.contenido;
+  document.getElementById('btn-indice').style.display = (!item.contenido && lineas.length) ? '' : 'none';
+  verIndice(!!item.contenido);
+  pintarEnlaces(item);
+  abrir('modal-ficha');
+  document.querySelector('.ficha-grande').scrollTop = 0;
 }
-/* Enlaces del libro (campo "enlaces" en publicaciones.json):
+/* Enlaces de la ficha (campo "enlaces" en publicaciones.json):
    { texto, url }  → abre la web en una pestaña nueva
    { texto, pdf, titulo, meta } → abre el PDF en el visor de artículos */
-function pintarEnlacesLibro(item) {
-  const caja = document.getElementById('libro-botones');
-  caja.querySelectorAll('.enlace-libro').forEach(b => b.remove());
-  const primero = caja.firstElementChild;
-  (item.enlaces || []).forEach(e => {
+function pintarEnlaces(item) {
+  const caja = document.getElementById('ficha-enlaces');
+  caja.replaceChildren(...(item.enlaces || []).map(e => {
     let b;
     if (e.pdf) {
       b = document.createElement('button');
-      b.onclick = () => { cerrarTodo(); abrirArticulo({ titulo: e.titulo || item.titulo, revista: e.meta || '', pdf: e.pdf }); };
+      b.type = 'button';
+      b.onclick = () => { document.getElementById('modal-ficha').classList.remove('abierta'); abrirArticulo({ titulo: e.titulo || item.titulo, revista: e.meta || '', pdf: e.pdf }); };
     } else {
       b = document.createElement('a');
       b.href = e.url; b.target = '_blank'; b.rel = 'noopener';
     }
-    b.className = 'btn btn-claro enlace-libro';
+    b.className = 'btn';
     b.textContent = e.texto;
-    caja.insertBefore(b, primero);
-  });
+    return b;
+  }));
+  if (item.tipo === 'curso') {
+    const a = document.createElement('a');
+    a.className = 'btn'; a.href = '/formacion.html'; a.textContent = 'Quiero una formación a medida';
+    caja.append(a);
+  }
 }
-function girarLibro() { document.getElementById('libro-tarjeta').classList.toggle('girada'); }
-function mostrarResumen() {
-  mostrandoIndice = false;
-  const part = libroActual.participacion ? `<div class="participacion"><span class="etiqueta">Mi participación</span>${libroActual.participacion}</div>` : '';
-  document.getElementById('libro-texto').innerHTML = part + (libroActual.resumen || '');  // el resumen lo escribe Juanjo (admite <p>)
-  document.getElementById('btn-indice').textContent = 'Ver índice';
+function verIndice(si) {
+  document.getElementById('ficha-indice').hidden = !si;
+  const b = document.getElementById('btn-indice');
+  b.textContent = si ? 'Ocultar índice' : 'Ver índice';
+  b.setAttribute('aria-expanded', si);
 }
-function alternarIndice() {
-  if (mostrandoIndice) return mostrarResumen();
-  mostrandoIndice = true;
-  const lineas = libroActual.indice.map(l => `<li class="n${l.n}"><span class="tit">${esc(l.t)}</span><span class="pag">${esc(l.p)}</span></li>`).join('');
-  const caja = document.getElementById('libro-texto');
-  caja.innerHTML = `<ul class="indice">${lineas}</ul>`;
-  caja.scrollTop = 0;
-  document.getElementById('btn-indice').textContent = 'Ver resumen';
-}
+function alternarIndice() { verIndice(document.getElementById('ficha-indice').hidden); }
 
 /* ARTÍCULOS: vista de solo lectura y descarga en PDF */
 function abrirArticulo(item) {
@@ -457,10 +604,16 @@ function recargarWeb() { const h = document.getElementById('web-imagen'); const 
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') cerrarTodo();
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('frente')) { e.preventDefault(); girarLibro(); }
+  const m = e.key === 'Tab' && document.querySelector('.modal.abierta');   // el tabulador no sale de la ventana
+  if (m) {
+    const f = [...m.querySelectorAll('button, a[href], iframe')].filter(x => x.offsetParent);
+    const primero = f[0], ultimo = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  }
 });
 
-Object.assign(window, { cerrarTodo, girarLibro, alternarIndice, recargarWeb });
+Object.assign(window, { cerrarTodo, alternarIndice, recargarWeb });
 cargar();
 }
 </script>
