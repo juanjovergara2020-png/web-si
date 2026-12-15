@@ -1,6 +1,8 @@
 # La carpeta blog/ la genera Netlify con build/blog.mjs: no se sube
 /blog/
 .DS_Store
+# El mapa para Google también lo genera Netlify con build/blog.mjs
+/sitemap.xml
 # Del podcast solo se sube la portada: la página la genera Netlify con build/podcast.mjs
 # y el audio está en Spotify. Los MP3, los guiones y la entrada se quedan en el Mac.
 /podcast/*

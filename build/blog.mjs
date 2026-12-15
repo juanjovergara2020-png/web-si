@@ -2,6 +2,7 @@
 // Lee los posts de contenido/blog/*.md (los que crea Pages CMS) y escribe:
 //   blog/index.html          → listado con buscador y filtro
 //   blog/<post>/index.html   → una página por post
+//   sitemap.xml              → mapa de la web para Google
 //   blog/portada.json        → títulos del blog, totales y lecturas para la portada de la web
 // Netlify lo ejecuta solo en cada publicación (ver netlify.toml). No necesita instalar nada.
 import fs from 'node:fs';
@@ -201,4 +202,8 @@ fs.writeFileSync(path.join(DESTINO, 'portada.json'), JSON.stringify({
   posts: posts.map(p => ({ t: p.titulo, s: p.slug })),
   lecturas: publicaciones.filter(p => p.tipo === 'lectura' && p.apa).map(p => ({ titulo: p.titulo, autor: p.autor, corto: p.corto || p.resumen, resumen: p.resumen, apa: p.apa, enlace: p.enlace, pdf: !!p.pdf_directo })),
 }));
+// mapa de la web para Google: las páginas fijas y todos los posts
+const PAGINAS = ['/', '/formacion.html', '/publicaciones/', '/blog/', '/podcast/', '/proyectos/index-proyectos.html', '/mas-de-mi.html'];
+const entradas = [...PAGINAS.map(u => `  <url><loc>${WEB}${u}</loc></url>`), ...posts.map(p => `  <url><loc>${WEB}/blog/${p.slug}/</loc></url>`)];
+fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entradas.join('\n')}\n</urlset>\n`);
 console.log(`Blog generado: ${posts.length} posts publicados (${archivos.length - posts.length} borradores).`);
