@@ -81,7 +81,9 @@
     .card-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 
     .card-footer, .modal-footer { position: absolute; bottom: 0; left: 0; width: 100%; background: white; border-top: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 8px; }
-    .card-footer { height: 45px; }
+    .card-footer { height: 45px; gap: 5px; overflow: hidden; }
+    .card-footer .label-saber { font-size: 9px; margin-right: 2px; }
+    .card-footer .icon-link { height: 18px; }
     .modal-footer { height: 60px; }
 
     .label-saber { color: var(--rojo); font-size: 10px; font-weight: 700; letter-spacing: 0.5px; margin-right: 4px; }
@@ -157,7 +159,7 @@ const projects = [
   { 
     id:"1", title:"India", categories:["Viaje y territorio", "Acción Social", "Innovación"], img:"imagenes-proyectos/india_10.jpg", 
     resumen:"La India es un lugar que no deja indiferente a nadie. Un proyecto que busca acercar al alumnado a una realidad culturalmente rica y compleja a través de la experiencia directa del viaje.", 
-    literal:"Desde 2018, viajamos con grupos de educadores y educadoras en formación a distintos proyectos educativos in India. Visitamos las escuelas de Jhajjar del proyecto Pasahaur que coordina Don Bosco. Es una zona de decenas de empresas ladrilleras en las que las condiciones de trabajo son eternas para familias enteras. Los niños y niñas no son ajenos al trabajo. Subidos en los ladrillos que secan al sol pasan los días. Cada mañana un autobus abre sus puertas y les invita a dejar su día a día para ir a la escuela. Aprender, juegan, comen y son tratados con cariño.",
+    literal:"Desde 2018, viajamos con grupos de educadores y educadoras en formación a distintos proyectos educativos en India. Visitamos las escuelas de Jhajjar del proyecto Pasahaur que coordina Don Bosco. Es una zona de decenas de empresas ladrilleras en las que las condiciones de trabajo son eternas para familias enteras. Los niños y niñas no son ajenos al trabajo. Subidos en los ladrillos que secan al sol pasan los días. Cada mañana un autobus abre sus puertas y les invita a dejar su día a día para ir a la escuela. Aprender, juegan, comen y son tratados con cariño.",
     links: [{ type: "web", url: "https://estanciasformativas.wixsite.com/india" }]
   },
   { 
@@ -165,8 +167,7 @@ const projects = [
     resumen:"El Laboratorio de Innovación Educativa (LABinE) es un espacio de formación y de encuentro de docentes que creen que la innovación debe comprometerse con las personas y el mundo que habitan.", 
     literal:"La innovación educativa, o cambia las escuelas y la forma de provocar el aprendizaje, o solo es una moda más con escaso interés. LABinE es un espacio asociativo formado por docentes en ejercicio. Su objetivo es poner en relación a docentes, escuelas y expertos en educación.",
     links: [
-      { type: "web", url: "https://juanjovergara.wixsite.com/labine" },
-      { type: "video", url: "https://vimeo.com/1724363" }
+      { type: "web", url: "https://juanjovergara.wixsite.com/labine" }
     ]
   },
   { 
@@ -174,7 +175,8 @@ const projects = [
     resumen:"Hermanadas por la educación para el Desarrollo (HxEpD) crea una red estable de centros docentes que integren la Ciudadanía Global en sus currículos.", 
     literal:"El proyecto nace en colaboración con la AECID y organiza una semana de actividades de formación, encuentro y aprendizaje reuniendo a diversos centros educativos de formación profesional, educación infantil y primaria. La organización entera del evento corre a cargo del alumnado que contacta con expertos en educación, crean los espacios, diseñan y ejecutan las actividades educativas. A lo largo de la semana varios cientos de alumnos, alumnas, docentes, ponentes, autocares, juegos y mucha mucha ilusión.",
     links: [
-      { type: "web", url: "https://www.juanjovergara.wixsite.com/hxepd" }, 
+      { type: "web", url: "https://juanjovergara.wixsite.com/hxepd" },
+      { type: "video", url: "https://vimeo.com/136113890" },
       { type: "video", url: "https://www.youtube.com/watch?v=LlShHeU2qU4" }
     ]
   },
@@ -183,17 +185,22 @@ const projects = [
     resumen:"El péndulo de Ifoulou es un proyecto de aprendizaje-servicio en el Atlas donde la cooperación y el encuentro transforman las miradas de quienes los protagonizan.", 
     literal:"El primer día de clase el alumnado recibe la noticia de que va a vivir un proyecto singular: El péndulo de Ifoulou. Tras meses de preparación viajarán al Atlas para poner en práctica todo lo diseñado. Al principio no saben qué es Ifoulou, luego descubren que es una pequeña aldea del Atlas de población amazig. Al terminar descubrirán que los puntos cardinales son cinco: Norte, Sur, Este, Oeste y Aquí.",
     links: [
-      { type: "web", url: "https://www.juanjovergara.website.com/pendulo" }, 
-      { type: "video", url: "https://www.youtube.com/watch?v=MRrHIi3EhgU" }
+      { type: "web", url: "https://juanjovergara.wixsite.com/pendulo" },
+      { type: "blog", url: "documentos/pendulo-de-ifoulou-premio-vicente-ferrer.pdf" },
+      { type: "blog", url: "documentos/pendulo-de-ifoulou-memoria-premio-vicente-ferrer.pdf" },
+      { type: "video", url: "https://www.youtube.com/watch?v=MRrHIi3EhgU" },
+      { type: "video", url: "https://vimeo.com/159758687" }
     ]
   },
   { 
     id:"5", title:"Gnro Mjr", categories:["Innovación", "Género"], img:"imagenes-proyectos/gnro_5.jpg", 
-    resumen:"Gnro Mjr fué un proyecto organizado en el marco de Colectivo en Acción que construyó una obra escénica a partir de la suma de distintas propuestas.", 
-    literal:"El análisis de las imágenes de las revistas y diarios, el papel de la manzana y sus mordiscos en los mitos, las entrevistas sobre 'el día de la mujer' a adolescentes, la lectura del texto de Sony Laboy Tansi (las 7 soledades de Lorsa López), los silencios, las máscaras y su connotación de género. Todo ello aderezado con la búsqueda de un lenguaje performativo que permita la construcción del significado en el espectador.",
+    resumen:"Gnro Mjr fue un proyecto organizado en el marco de Colectivo en Acción que construyó una obra escénica a partir de la suma de distintas propuestas.", 
+    literal:"El análisis de las imágenes de las revistas y diarios, el papel de la manzana y sus mordiscos en los mitos, las entrevistas sobre 'el día de la mujer' a adolescentes, la lectura del texto de Sony Labou Tansi (las 7 soledades de Lorsa López), los silencios, las máscaras y su connotación de género. Todo ello aderezado con la búsqueda de un lenguaje performativo que permita la construcción del significado en el espectador.",
     links: [
-      { type: "blog", url: "https://www.dropbox.com/scl/fi/fx6j478rfewhqjw7ty5r7/El-muro-de-la-diversidad.pdf?rlkey=mudpk29mf2eeqiago2mdrfzwa&e=1&dl=0" }, 
-      { type: "video", url: "https://vimeo.com/1724363" }
+      { type: "blog", url: "documentos/gnro-mjr.pdf" },
+      { type: "video", url: "https://vimeo.com/159929177" },
+      { type: "video", url: "https://vimeo.com/21252642" },
+      { type: "video", url: "https://vimeo.com/21254476" }
     ]
   },
   { 
@@ -201,27 +208,35 @@ const projects = [
     resumen:"El Muro de la Diversidad es una intervención plástica que denuncia fronteras invisibles y reflexiona sobre la acogida.", 
     literal:"¿Es posible deconstruir el concepto de 'muro' y utilizarlo como eje de un proyecto para unir a las personas? Esta fue la pregunta que disparó un proyecto que invitaba a recoger la singularidad que protagonizamos y regalarla al resto. En una imagen tu rostro; en la otra, una parte de ti que quieres regalar a otra compañera. El resultado: la construcción de un Muro que nos une.",
     links: [
-      { type: "blog", url: "https://www.dropbox.com/scl/fi/fx6j478rfewhqjw7ty5r7/El-muro-de-la-diversidad.pdf?rlkey=mudpk29mf2eeqiago2mdrfzwa&e=1&dl=0" }, 
-      { type: "video", url: "https://vimeo.com/1724363" }
+      { type: "blog", url: "documentos/el-muro-de-la-diversidad.pdf" },
+      { type: "video", url: "https://vimeo.com/107238563" }
     ]
   },
   { 
     id:"8", title:"Festival de educación, arte y acción social", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/festival_4.jpg", 
     resumen:"El desafío era organizar un Festival que aúne a artistas y expertos conectado con el currículo escolar de la F.P.", 
     literal:"A lo largo de todo el curso se diseñan todas las actividades necesarias para realizar un festival. Secciones de vídeo a concurso, imagen, teatro, danza, etc. Actividades para financiar los espacios, los premios y todo aquello necesario para cumplir con éxito el desafío.",
-    links: [{ type: "blog", url: "https://www.dropbox.com/scl/fi/eum8le3qdv8a04ngvix7v/Festival-de-arte-memoria.pdf?rlkey=px6clmb5e6gcxegl4zkymnfbd&e=1&dl=0" }]
+    links: [
+      { type: "blog", url: "documentos/festival-de-arte-memoria.pdf" },
+      { type: "blog", url: "documentos/festival-arte-crif-2011.pdf" }
+    ]
   },
   { 
     id:"9", title:"El bosque de Z_oma", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/zoma_6.jpg", 
     resumen:"Un proyecto al que nos sumamos entusiasmados: la Intervención comunitaria para transformar el entorno urbano más cercano.", 
-    literal:"Inspirado en el Bosque de Oma de Agustín Ibarrola, busca la renaturalización del espacio escolar de un centro en la periferia de Madrid: El CEIP Manuel Núñez de Arenas. El bosque de Z_Oma es un proyecto al que nos sumamos con entusiasmo descubriendo que el ABP es una herramienta perfecta para el trabajo conjunto entre alumnado y profesorado de todos los ciclos.",
+    literal:"Inspirado en el Bosque de Oma de Agustín Ibarrola, busca la renaturalización del espacio escolar de un centro en la periferia de Madrid: El CEIP Manuel Núñez de Arenas. El bosque de Z_Oma es un proyecto al que nos sumamos con entusiasmo descubriendo que el enfoque de proyectos es una herramienta perfecta para el trabajo conjunto entre alumnado y profesorado de todos los ciclos.",
     links: [{ type: "blog", url: "https://www.portalvallecas.es/proyecto-z_oma-recuperacion-de-jardines-del-ceip-manuel-nunez-de-arenas-de-vallecas/" }, { type: "video", url: "https://vimeo.com/113219637" }]
   },
   { 
     id:"10", title:"InterActúa", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/clase_10.jpg", 
     resumen:"Jornadas anuales que reúnen centros de FP para compartir formación sobre los ciclos de Animación Sociocultural.", 
     literal:"Formar educadores para la intervención social aconseja utilizar los espacios reales. Una buena forma de hacerlo es reunir a todos los centros de la Comunidad de Madrid que imparten estudios de Animación Sociocultural en unas jornadas en las que los protagonistas sean ellos y ellas mismas.",
-    links: [] 
+    links: [
+      { type: "video", url: "https://vimeo.com/4407555" },
+      { type: "video", url: "https://vimeo.com/4400178" },
+      { type: "video", url: "https://vimeo.com/4360751" },
+      { type: "video", url: "https://vimeo.com/4488719" }
+    ]
   },
   { 
     id:"11", title:"Intervención en Aulario Público (I.A.P.)", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/silla.jpg", 
@@ -250,54 +265,70 @@ const projects = [
     id:"14", title:"Colectivo en Acción", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/ifoulou_12.jpg", 
     resumen:"Espacio de encuentro docente para compartir y crear innovación.", 
     literal:"Nació en 2004 buscando romper fronteras entre lo formal y no-formal. En aquellos años hacía falta defender que la educación es un ejercicio de búsqueda de significado compartido y no la transmisión alienada de contenidos. El arte, la acción social, el juego, las intervenciones comunitarias dibujan este proyecto.",
-    links: [] 
+    links: [{ type: "blog", url: "documentos/gnro-mjr.pdf" }]
   },
   { 
     id:"15", title:"Escuela Emprende_21", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/clase_8.jpg", 
     resumen:"¿Es posible aprender sin emprender? Este proyecto redefine el emprendimiento alejándolo de la lógica de mercado.", 
     literal:"Este proyecto está dirigido a docentes y vehiculado a través de la asociación Psi. Reúne a docentes interesados en construir una escuela comprometida con el entorno. Nos negamos a que la sociedad de consumo rapte el concepto emprendimiento como algo alejado a la acción directa sobre la realidad que vivimos en los barrios y las familias.",
-    links: [{ type: "blog", url: "https://www.dropbox.com/scl/fi/0nfhxs9pdf5o9hvie3hor/Es-posible-aprender-sin-emprender.pdf?rlkey=n6w0k9fdr896f9uojxjdoe0sr&e=1&dl=0" }]
+    links: [
+      { type: "web", url: "https://asociacionpsii.wixsite.com/emprende21" },
+      { type: "blog", url: "documentos/es-posible-aprender-sin-emprender.pdf" }
+    ]
   },
   { 
     id:"16", title:"Trabajar en Terreno", categories:["Innovación", "Viaje y territorio"], img:"imagenes-proyectos/fanzine_1.jpg", 
     resumen:"Conecta la investigación sobre una ciudad con la experiencia real de habitarla.", 
     literal:"No es posible educar para el mundo sin vivir en él y comprometerse. Conectado con las Escuelas Viajeras, cada año un grupo de educadores en formación visitan un barrio especial. La Palmilla de Málaga, La Horta de Valencia o Entrevías en Madrid son algunos de los protagonistas.",
-    links: [{ type: "web", url: "https://www.juanjovergara.website.com/aprender-en-terreno" }]
+    links: [
+      { type: "web", url: "https://juanjovergara.wixsite.com/juanjo/aprender-en-terreno" },
+      { type: "video", url: "https://vimeo.com/160215439" }
+    ]
   },
   { 
     id:"17", title:"Mii Zambete", categories:["Innovación"], img:"imagenes-proyectos/clase_1.jpg", 
     resumen:"Trabaja la diferencia y utiliza recursos plásticos como la instalación artística.", 
     literal:"Un día llegué a clase y puse en la pizarra 'Mii Zambete'. Solo una persona sabía qué significaba. Era Laura, una alumna rumana. A partir de ahí asumimos un desafío que nos llevó a organizar actividades en distintos centros para trabajar la multiculturalidad, las sonrisas y la luz.",
-    links: [{ type: "blog", url: "https://www.dropbox.com/scl/fi/sjaxjmm6zm2v3avk3mbgo/De-mii-de-Zambete-De-la-oscuridad-a-la-luz.pdf?rlkey=ozkkggqby12s18k72c6wkttyy&e=1&dl=0" }, { type: "video", url: "https://vimeo.com/159925747" }]
+    links: [{ type: "blog", url: "documentos/mii-de-zambete.pdf" }, { type: "video", url: "https://vimeo.com/159925747" }]
   },
   { 
-    id:"18", title:"La Mosca del Bilbao", categories:["Innovación"], img:"imagenes-proyectos/mosca.jpg", 
+    id:"18", title:"Podcast educativos", categories:["Innovación"], img:"imagenes-proyectos/piromanos.jpg", 
     resumen:"El podcast como recurso educativo para dar voz a la comunidad.", 
-    literal:"La Mosca del Bilbao nace como un proyecto que no necesita más que las voces y las historias de los que lo protagonizan. Este podcast albergó las historias de docentes y alumnado de forma libre. La palabra es una herramienta valiosísima.",
-    links: [{ type: "podcast", url: "https://open.spotify.com/show/1t837Ey95jOJuWstmSYrs8" }]
+    literal:"La Mosca del Bilbao nace como un proyecto que no necesita más que las voces y las historias de los que lo protagonizan. Este podcast albergó las historias de docentes y alumnado de forma libre. La palabra es una herramienta valiosísima. A este siguieron varios: escucha el podcast de centro «Aprobadas por los pelos», hecho por el alumnado, o «Pirómanos de la Educación», con el que me gustaría chamuscar la vieja escuela.",
+    links: [
+      { type: "podcast", url: "https://open.spotify.com/show/1t837Ey95jOJuWstmSYrs8" },
+      { type: "podcast", url: "/podcast/" }
+    ]
   },
   { 
     id:"19", title:"¿Consumo? ... te resumo", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/atrapasuenos.jpg", 
     resumen:"Investigación sobre la sociedad de consumo y las preocupaciones del alumnado.", 
     literal:"El consumo está en el centro de muchas de las preocupaciones que nos rodean. El desafío era crear un espacio de reflexión vivencial sobre el consumo. Para hacerlo, tomamos un centro educativo, transformamos sus aulas y alteramos sus horarios: comenzamos a las 9 de la mañana y terminamos a las 2 de la madrugada del día siguiente.",
-    links: [{ type: "blog", url: "https://www.dropbox.com/scl/fi/euppilsoutz2rvuveqcz2/consumo_te_resumo.pdf?rlkey=bogs4sn574c0txo5gmm4wcpz9t&e=1&dl=0" }, { type: "video", url: "https://vimeo.com/1697202" }]
+    links: [
+      { type: "blog", url: "documentos/consumo-te-resumo.pdf" },
+      { type: "video", url: "https://vimeo.com/1697202" },
+      { type: "video", url: "https://vimeo.com/1697862" },
+      { type: "video", url: "https://vimeo.com/1698037" }
+    ]
   },
   { 
     id:"20", title:"Intervención en espacios públicos", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/festival_5.jpg", 
     resumen:"Las plazas, los jardines, las calles, los barrios: El espacio público como lienzo para proyectos en plazas y museos.", 
     literal:"La educación debe salir de las aulas e invadir las calles. El territorio urbano se ha convertido en un no-lugar (que diría Augé). Es necesario habitar los espacios públicos como lugares humanos.",
     links: [
-      { type: "blog", url: "https://www.dropbox.com/scl/fi/euppilsoutz2rvuveqcz2/consumo_te_resumo.pdf?rlkey=bogs4sn574c0txo5gmm4wcpz9t&e=1&dl=0" },
-      { type: "video", url: "https://vimeo.com/1697202" },
+      { type: "video", url: "https://vimeo.com/93488859" },
       { type: "video", url: "https://vimeo.com/106043677" },
       { type: "video", url: "https://vimeo.com/169414067" }
     ] 
   },
   { 
-    id:"21", title:"Ho!", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/hop_5.jpg", 
+    id:"21", title:"Hop!", categories:["Innovación", "Acción Social"], img:"imagenes-proyectos/hop_5.jpg", 
     resumen:"El Hip-Hop se bailaba en el patio de la escuela ¿por qué no convertirlo en un proyecto educativo?", 
     literal:"Mirar lo que hacen los adolescentes en el patio escolar puede ser muy provechoso. Allí un grupo de chicos hacen acrobacias al ritmo de la música. Son auténticos protagonistas. Sin embargo en sus aulas suspendían una y otra vez. Pensamos que era buena idea hacerles protagonistas del proyecto.",
-    links: [{ type: "blog", url: "https://www.dropbox.com/scl/fi/euppilsoutz2rvuveqcz2/consumo_te_resumo.pdf?rlkey=bogs4sn574c0txo5gmm4wcpz9t&e=1&dl=0" }, { type: "video", url: "https://vimeo.com/1697202" }]
+    links: [
+      { type: "blog", url: "documentos/hop.pdf" },
+      { type: "video", url: "https://vimeo.com/1724363" }
+    ]
   }
 ];
 
@@ -306,8 +337,9 @@ function getLinksHtml(links) {
   let html = '<span class="label-saber">SABER MÁS:</span>';
   links.forEach(function(link) {
     const icon = link.type === 'blog' ? 'icon-blog' : 'icon-' + link.type;
-    html += '<a href="' + link.url + '" target="_blank" onclick="event.stopPropagation()">' +
-            '<img src="./' + icon + '.png" class="icon-link">' +
+    const nombre = { blog: 'Documento', web: 'Web', video: 'Vídeo', podcast: 'Podcast' }[link.type] || 'Enlace';
+    html += '<a href="' + link.url + '" target="_blank" rel="noopener" title="' + nombre + '" aria-label="' + nombre + '" onclick="event.stopPropagation()">' +
+            '<img src="./' + icon + '.png" class="icon-link" alt="' + nombre + '">' +
             '</a>';
   });
   return html;
