@@ -138,6 +138,16 @@
         "p": "221",
         "n": 1
       }
+    ],
+    "enlaces": [
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Aprendo-Porque-Biblioteca-Innovaci%C3%B3n-Educativa/dp/8467585749"
+      },
+      {
+        "texto": "Comprar el ePub en la editorial ↗",
+        "url": "https://es.ppc-editorial.com/libro/aprendo-porque-quiero-el-aprendizaje-basado-en-proyectos-abp-paso-a-paso-epub"
+      }
     ]
   },
   {
@@ -243,6 +253,16 @@
         "t": "Bibliografía",
         "p": "243",
         "n": 1
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Narrar-aprendizaje-Biblioteca-Innovaci%C3%B3n-Educativa/dp/8491076646"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://es.ppc-editorial.com/libro/narrar-el-aprendizaje"
       }
     ]
   },
@@ -379,6 +399,318 @@
         "t": "El ABP y la nueva educación en un mundo en crisis",
         "p": "",
         "n": 2
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Aula-Proyecto-educaci%C3%B3n-partir-Educaci%C3%B3n/dp/8427728298"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://narceaediciones.es/es/educacion-hoy/1484-un-aula-un-proyecto-9788427728295.html"
+      }
+    ]
+  },
+  {
+    "tipo": "libro",
+    "titulo": "Las tareas escolares después de la escuela",
+    "rol": "Capítulo",
+    "editorial": "Consejo Escolar de la Comunidad de Madrid",
+    "año": "2017",
+    "portada": "libros/tareas-escolares.jpg",
+    "participacion": "<p><strong>«¡No mandes deberes, diseña experiencias de aprendizaje!»</strong> (p. 122 y ss.). Participé en el debate dedicado al currículo y los tiempos escolares, el aprendizaje significativo y funcional, las ratios y los recursos humanos.</p>",
+    "resumen": "<p>Un libro coral que nace del debate organizado por el Consejo Escolar de la Comunidad de Madrid sobre los deberes escolares y que reúne a especialistas en educación, docentes y alumnado.</p><p>Los debates se organizaron en seis ámbitos: el modelo educativo, la función docente y la autonomía pedagógica; el derecho a una educación integral, la salud y la educación en valores; la equidad, la igualdad de oportunidades y el éxito escolar; la conciliación; el currículo y los tiempos escolares; y la regulación de los deberes.</p><p>Los deberes son un tema complejo que despierta posiciones muy diferentes: su relación con el rendimiento escolar, su peso en la vida familiar o la necesidad de reforzar el aprendizaje. El libro invita a una reflexión serena y participativa sobre las tareas escolares fuera del horario lectivo.</p>",
+    "indice": [
+      {
+        "t": "Presentación",
+        "p": "5",
+        "n": 1
+      },
+      {
+        "t": "Entrevista a Mariano Fernández Enguita",
+        "p": "8",
+        "n": 1
+      },
+      {
+        "t": "Debatamos sobre los deberes a partir de la evidencia",
+        "p": "22",
+        "n": 1
+      },
+      {
+        "t": "Los profesores han de tener autonomía y responsabilidad en los deberes escolares",
+        "p": "39",
+        "n": 1
+      },
+      {
+        "t": "Los deberes en la casa: aportes de la neurociencia",
+        "p": "45",
+        "n": 1
+      },
+      {
+        "t": "Los deberes para casa: exclusión o inclusión educativa",
+        "p": "57",
+        "n": 1
+      },
+      {
+        "t": "Algunos resultados de PISA sobre equidad y la aportación de las actividades extraescolares al rendimiento",
+        "p": "75",
+        "n": 1
+      },
+      {
+        "t": "Reflexiones del consejo de sabios, del IES Diego Velázquez de Torrelodones, acerca de los deberes escolares",
+        "p": "96",
+        "n": 1
+      },
+      {
+        "t": "Innovación social: conciliación, horarios y tareas escolares",
+        "p": "109",
+        "n": 1
+      },
+      {
+        "t": "¡No mandes deberes, diseña experiencias de aprendizaje!",
+        "p": "122",
+        "n": 1
+      },
+      {
+        "t": "¡Buscando acuerdos!",
+        "p": "144",
+        "n": 1
+      },
+      {
+        "t": "¿Hay vida más allá de los deberes? Guía para la reflexión y toma de decisiones sobre las tareas escolares en tiempo extraescolar",
+        "p": "155",
+        "n": 1
+      },
+      {
+        "t": "Deberes: la persistencia de la memoria en la era de la comunicación",
+        "p": "178",
+        "n": 1
+      },
+      {
+        "t": "Las tareas escolares: una caja de sorpresas",
+        "p": "188",
+        "n": 1
+      },
+      {
+        "t": "Anexo",
+        "p": "205",
+        "n": 1
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Leer el libro",
+        "pdf": "articulos/las-tareas-escolares-despues-de-la-escuela.pdf",
+        "titulo": "Las tareas escolares después de la escuela",
+        "meta": "Consejo Escolar de la Comunidad de Madrid · 2017"
+      }
+    ]
+  },
+  {
+    "tipo": "libro",
+    "titulo": "Herramientas para el aprendizaje en educación formal y no formal",
+    "subtitulo": "El enfoque de proyectos",
+    "editorial": "Ministerio de Educación · Colección Aula Mentor",
+    "año": "2016",
+    "portada": "libros/herramientas.jpg",
+    "participacion": "<p>Escribí este manual para el curso online del mismo título de Aula Mentor (Ministerio de Educación), pensado para docentes y educadores que trabajan dentro y fuera de la escuela.</p>",
+    "resumen": "<p>Este curso ofrece una visión de conjunto sobre cómo llevar el enfoque de proyectos a cualquier ámbito educativo: una escuela, una asociación, un programa de actividades extraescolares…</p><p>Vivimos en un mundo global en el que las tecnologías de la comunicación forman parte de nuestra vida cotidiana. Ha cambiado radicalmente la forma en que aprendemos, nos relacionamos y accedemos al conocimiento, y también las competencias que pide el mundo laboral. El conocimiento está hoy repartido entre las personas, las redes y lugares lejanos que la conectividad vuelve cercanos. Aprender en este escenario exige enfoques más creativos e integradores.</p><p>El manual se organiza en tres bloques. El primero describe los avances recientes en las teorías del aprendizaje. El segundo explica paso a paso cómo se diseña y se desarrolla un proyecto: cómo nace, cómo conectar con los intereses de quienes aprenden, cómo plantear los objetivos en relación con el currículo escolar y con los ámbitos no formales y con qué herramientas cuenta el educador para acompañar el proceso. El tercero se dedica a la evaluación, a la gestión de la participación y al papel de la tecnología para integrar todos los elementos del proyecto.</p>",
+    "enlaces": [
+      {
+        "texto": "Comprar en la librería del Ministerio ↗",
+        "url": "https://www.libreria.educacion.gob.es/libro/herramientas-para-el-aprendizaje-en-educacion-formal-y-no-formal-el-enfoque-de-proyectos_182975/"
+      }
+    ]
+  },
+  {
+    "tipo": "libro",
+    "titulo": "Miradas que educan",
+    "subtitulo": "Diálogos sobre educación y justicia social",
+    "autoria": "Juan José Vergara y F. Javier Murillo (coords.)",
+    "rol": "Coordinación",
+    "editorial": "Zambra-Baladre",
+    "año": "2021",
+    "portada": "libros/miradas-que-educan.jpg",
+    "participacion": "<p>Coordino este libro y escribo el capítulo <strong>«Las metodologías activas en educación y justicia social»</strong> (p. 24).</p>",
+    "resumen": "<p>En este libro se entrelazan la educación y la justicia social. Son textos diversos, escritos en primera persona desde enfoques y disciplinas distintas: ideas para la transformación social que llegan desde las aulas, los institutos, las universidades, los movimientos sociales y las calles. Desde lugares en los que ya se están sembrando semillas con acciones reales.</p><p>Son reflexiones sobre la educación en sentido amplio: la que no empieza cuando se cierra la puerta del aula, sino que encuentra su sentido al relacionarse con la sociedad. Porque, como dice Freire, la educación no cambia el mundo, cambia a las personas que van a cambiar el mundo.</p><p>Caben aquí palabras sobre metodologías activas y aprendizaje-servicio, la formación profesional, alternativas al capitalismo en educación, derechos sociales, cárceles, ecofeminismo, herramientas para el cambio social como la Renta Básica de las Iguales, el colapso de este sistema y cómo imaginar otros futuros posibles. Una llamada a repensar la educación desde la justicia social.</p>",
+    "indice": [
+      {
+        "t": "Presentación",
+        "p": "9",
+        "n": 1
+      },
+      {
+        "t": "1. Justicia social y educación. F. Javier Murillo",
+        "p": "13",
+        "n": 2
+      },
+      {
+        "t": "2. Las metodologías activas en educación y justicia social. Juan José Vergara",
+        "p": "24",
+        "n": 2
+      },
+      {
+        "t": "3. Educación para la paz y justicia social. Manuela Mesa",
+        "p": "35",
+        "n": 2
+      },
+      {
+        "t": "4. Diálogo Norte Sur y justicia social. Marta Pedrajas",
+        "p": "44",
+        "n": 2
+      },
+      {
+        "t": "5. La educación popular en los movimientos sociales. Raúl Zibechi",
+        "p": "54",
+        "n": 2
+      },
+      {
+        "t": "6. Educación, democracia y justicia social. Guillermina Belavi",
+        "p": "62",
+        "n": 2
+      },
+      {
+        "t": "7. Renta Básica de las Iguales y justicia social. Ruth L. Herrero y Manolo S. Bayona",
+        "p": "71",
+        "n": 2
+      },
+      {
+        "t": "8. Educación para el desarrollo y la ciudadanía global y justicia social. Paloma Montero, Almudena Rodríguez y Stephanie Häusinger",
+        "p": "80",
+        "n": 2
+      },
+      {
+        "t": "9. Colapso y justicia social. Luis González",
+        "p": "96",
+        "n": 2
+      },
+      {
+        "t": "10. Ecofeminismo en educación y justicia social. Isa Álvarez",
+        "p": "106",
+        "n": 2
+      },
+      {
+        "t": "11. Derechos para todas y justicia social. Koldobi Velasco",
+        "p": "114",
+        "n": 2
+      },
+      {
+        "t": "12. Las lentejas de mi abuela: alimentación, educación, feminismo y justicia social. Ana Sevilla",
+        "p": "130",
+        "n": 2
+      },
+      {
+        "t": "13. Cambio educativo y justicia social. Julio Rogero",
+        "p": "144",
+        "n": 2
+      },
+      {
+        "t": "14. Justicia social e inclusión. José Blas García",
+        "p": "154",
+        "n": 2
+      },
+      {
+        "t": "15. Diseño universal de aprendizaje y justicia social. Coral Elizondo",
+        "p": "163",
+        "n": 2
+      },
+      {
+        "t": "16. Cárceles, centros cerrados y justicia social. Emiliano de Tapia",
+        "p": "172",
+        "n": 2
+      },
+      {
+        "t": "17. Trabajo infantil. Mahammed Saghir",
+        "p": "",
+        "n": 2
+      },
+      {
+        "t": "18. Formación profesional y justicia social. Rocío Copete y Juan José Vergara",
+        "p": "190",
+        "n": 2
+      },
+      {
+        "t": "19. Aprendizaje-servicio y justicia social. Rosario Cerrillo",
+        "p": "198",
+        "n": 2
+      },
+      {
+        "t": "20. Design for Change y justicia social. Miguel Luengo",
+        "p": "205",
+        "n": 2
+      },
+      {
+        "t": "21. Pacto educativo con las familias y justicia social. Leo Farache",
+        "p": "215",
+        "n": 2
+      },
+      {
+        "t": "22. La tecnología en educación y justicia social. David Santos",
+        "p": "222",
+        "n": 2
+      }
+    ],
+    "enlaces": [
+      {
+        "texto": "Leer mi capítulo",
+        "pdf": "articulos/las-metodologias-activas-en-educacion-y-justicia-social-2021.pdf",
+        "titulo": "Las metodologías activas en educación y justicia social",
+        "meta": "Miradas que educan · Zambra-Baladre · 2021"
+      },
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Miradas-que-educan-Di%C3%A1logos-educaci%C3%B3n/dp/8412388348"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://distri.asociacionzambra.org/producto/miradas-educan/"
+      }
+    ]
+  },
+  {
+    "tipo": "libro",
+    "titulo": "Pacto Educativo Global",
+    "subtitulo": "Una educación de, con y para todos. Luces para el camino",
+    "autoria": "Juan Antonio Ojeda, Manuel Jesús Ceballos y Beatriz Ramírez (coords.)",
+    "rol": "Colaboración",
+    "editorial": "PPC · OIEC",
+    "año": "2020",
+    "portada": "libros/pacto-educativo-global.jpg",
+    "participacion": "<p>Participo en el apartado <strong>«Escuchando a expertos mundiales»</strong> (p. 261). Defiendo que la justicia social sea el eje de todas las políticas educativas y que el enfoque de proyectos es el marco que permite a la educación cambiar a las personas que construirán un mundo que merezca ser habitado.</p>",
+    "resumen": "<p>Ante la convocatoria del papa Francisco para construir entre todos un pacto educativo global, la Oficina Internacional de la Educación Católica (OIEC) recogió las opiniones de personas de todo el mundo: niños y jóvenes, responsables educativos, superiores de instituciones religiosas dedicadas a la educación y expertos internacionales.</p><p>El libro se pregunta cómo superar las dificultades y resistencias ante ese pacto, qué cambiar en la educación para construir un mundo más humano, fraterno, solidario y sostenible y cómo educar a las personas de manera integral.</p><p>Recoge además más de sesenta proyectos que demuestran que es posible mejorar el derecho a la educación, construir la cultura de paz, tejer la solidaridad y cuidar la casa común.</p>",
+    "enlaces": [
+      {
+        "texto": "Descargar el libro ↗",
+        "url": "https://globalcompact.lasalle.org/RAIZ_ES/assets/descargables/LucesParaElCamino.pdf"
+      }
+    ]
+  },
+  {
+    "tipo": "libro",
+    "titulo": "Design for Change",
+    "subtitulo": "Un movimiento educativo para cambiar el mundo",
+    "autoria": "Prólogo de Howard Gardner",
+    "rol": "Capítulo",
+    "editorial": "SM · Biblioteca de Innovación Educativa",
+    "año": "2017",
+    "portada": "libros/design-for-change.jpg",
+    "participacion": "<p><strong>«Proyectos que cambian el aprendizaje»</strong> (p. 57 y ss.). En este capítulo analizo el modelo que sigue Design for Change como un enfoque acertado del trabajo por proyectos.</p>",
+    "resumen": "<p>Un libro coral que reúne a un buen número de especialistas en innovación educativa en torno al sueño de cambiar la escuela.</p><p>Design for Change se basa en un currículo centrado en el alumnado, que pone el acento en la calidad del aprendizaje y en el bienestar personal. Su lema es «Doing good and doing well» («Haciendo el bien y haciéndolo bien») y su metodología se apoya en el <em>design thinking</em> o pensamiento de diseño, una herramienta que su fundadora, Kiran Bir Sethi, conoce bien desde sus años de alumna en el Instituto Nacional de Diseño de la India.</p><p>Sus claves son cuatro: siente, imagina, actúa y comparte. Es, en definitiva, un modelo basado en proyectos de los que me interesan: los que conectan con el cambio y con el compromiso con la comunidad.</p>",
+    "enlaces": [
+      {
+        "texto": "Leer mi capítulo",
+        "pdf": "articulos/proyectos-que-cambian-el-aprendizaje-dfc-y-el-enfoque-de-pro-2017.pdf",
+        "titulo": "Proyectos que cambian el aprendizaje",
+        "meta": "Design for Change · SM · 2017"
+      },
+      {
+        "texto": "Comprar en Amazon ↗",
+        "url": "https://www.amazon.es/Design-change-movimiento-Biblioteca-Innovaci%C3%B3n/dp/8491072284"
+      },
+      {
+        "texto": "Comprar en la editorial ↗",
+        "url": "https://es.ppc-editorial.com/libro/design-for-change"
       }
     ]
   },

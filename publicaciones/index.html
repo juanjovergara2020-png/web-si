@@ -62,6 +62,7 @@
   .ficha .accion { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--color-rojo-claro); }
   .ficha-libro { display: flex; gap: 14px; align-items: center; }
   .ficha-libro img { width: 64px; height: 92px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); flex-shrink: 0; }
+  .ficha .rol { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #999; margin-bottom: 4px; }
 
   /* ── VENTANAS (modales) con fondo borroso ── */
   .modal { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; background: rgba(20,20,20,0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 20px; }
@@ -81,10 +82,15 @@
   .cara.dorso { transform: rotateY(180deg); padding: 30px 30px 24px; display: flex; flex-direction: column; }
   .dorso h2 { margin: 0 50px 2px 0; font-size: 24px; line-height: 1.2; color: #111; }
   .dorso .subtitulo { font-size: 14px; color: #555; margin-bottom: 4px; }
+  .dorso .autoria { font-size: 13px; color: #666; font-style: italic; margin-bottom: 4px; }
   .dorso .meta { color: #888; font-size: 13px; margin-bottom: 16px; }
+  .participacion { background: #fdf6ee; border-left: 3px solid var(--color-rojo-claro); border-radius: 6px; padding: 10px 14px; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: #444; }
+  .participacion .etiqueta { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-rojo-claro); margin-bottom: 4px; }
+  .dorso .texto .participacion p { margin: 0; }
   .dorso .texto { flex: 1; overflow-y: auto; font-size: 15px; color: #444; line-height: 1.65; padding-right: 6px; }
   .dorso .texto p { margin: 0 0 12px; }
-  .dorso .botones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .dorso .botones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .dorso .botones .enlace-libro { padding: 8px 12px; font-size: 12px; }
   .indice { list-style: none; margin: 0; padding: 0; font-size: 14px; }
   .indice li { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px dotted #e2e2e2; }
   .indice li.n1 { font-weight: 700; color: #222; margin-top: 6px; }
@@ -147,7 +153,7 @@
 
 <main class="main-container">
   <h1 class="titulo-seccion">Publicaciones</h1>
-  <p class="intro">Libros, artículos y lecturas sobre enfoque de proyectos, metodologías activas y educación.</p>
+  <p class="intro">Libros, artículos, lecturas y podcast sobre enfoque de proyectos, metodologías activas y educación.</p>
 
   <div class="grid-publicaciones">
     <section class="columna libros"><h2 class="columna-titulo">Libros <span class="contador" id="n-libro"></span></h2><div class="lista-fichas" id="col-libro"></div></section>
@@ -177,9 +183,10 @@
       <div class="cara dorso">
         <h2 id="libro-titulo"></h2>
         <div class="subtitulo" id="libro-subtitulo"></div>
+        <div class="autoria" id="libro-autoria"></div>
         <div class="meta" id="libro-meta"></div>
         <div class="texto" id="libro-texto"></div>
-        <div class="botones">
+        <div class="botones" id="libro-botones">
           <button class="btn btn-rojo" id="btn-indice" onclick="alternarIndice()">Ver índice</button>
           <button class="btn btn-claro" onclick="girarLibro()">↺ Ver portada</button>
         </div>
@@ -242,7 +249,7 @@ function crearFicha(item) {
   f.className = 'ficha' + (item.tipo === 'libro' ? ' ficha-libro' : '');
   if (item.tipo === 'libro') {
     f.innerHTML = `<img src="${esc(item.portada)}" alt="">
-      <div><h3>${esc(item.titulo)}</h3><div class="meta">${esc(item.editorial)} · ${esc(item.año)}</div><span class="accion">Ver libro →</span></div>`;
+      <div>${item.rol ? `<span class="rol">${esc(item.rol)}</span>` : ''}<h3>${esc(item.titulo)}</h3><div class="meta">${esc(item.editorial)} · ${esc(item.año)}</div><span class="accion">Ver libro →</span></div>`;
     f.onclick = () => abrirLibro(item);
   } else if (item.tipo === 'articulo') {
     f.innerHTML = `<h3>${esc(item.titulo)}</h3><div class="meta">${esc([item.revista, item.año].filter(Boolean).join(' · '))}</div>${item.resumen ? `<p>${esc(item.resumen)}</p>` : ''}<span class="accion">Leer artículo →</span>`;
@@ -345,15 +352,40 @@ function abrirLibro(item) {
   img.src = item.portada; img.alt = 'Portada de ' + item.titulo;
   document.getElementById('libro-titulo').textContent = item.titulo;
   document.getElementById('libro-subtitulo').textContent = item.subtitulo || '';
+  const autoria = document.getElementById('libro-autoria');
+  autoria.textContent = item.autoria || ''; autoria.style.display = item.autoria ? '' : 'none';
   document.getElementById('libro-meta').textContent = item.editorial + ' · ' + item.año;
   mostrarResumen();
   document.getElementById('btn-indice').style.display = (item.indice && item.indice.length) ? '' : 'none';
+  pintarEnlacesLibro(item);
   abrir('modal-libro');
+}
+/* Enlaces del libro (campo "enlaces" en publicaciones.json):
+   { texto, url }  → abre la web en una pestaña nueva
+   { texto, pdf, titulo, meta } → abre el PDF en el visor de artículos */
+function pintarEnlacesLibro(item) {
+  const caja = document.getElementById('libro-botones');
+  caja.querySelectorAll('.enlace-libro').forEach(b => b.remove());
+  const primero = caja.firstElementChild;
+  (item.enlaces || []).forEach(e => {
+    let b;
+    if (e.pdf) {
+      b = document.createElement('button');
+      b.onclick = () => { cerrarTodo(); abrirArticulo({ titulo: e.titulo || item.titulo, revista: e.meta || '', pdf: e.pdf }); };
+    } else {
+      b = document.createElement('a');
+      b.href = e.url; b.target = '_blank'; b.rel = 'noopener';
+    }
+    b.className = 'btn btn-claro enlace-libro';
+    b.textContent = e.texto;
+    caja.insertBefore(b, primero);
+  });
 }
 function girarLibro() { document.getElementById('libro-tarjeta').classList.toggle('girada'); }
 function mostrarResumen() {
   mostrandoIndice = false;
-  document.getElementById('libro-texto').innerHTML = libroActual.resumen || '';  // el resumen lo escribe Juanjo (admite <p>)
+  const part = libroActual.participacion ? `<div class="participacion"><span class="etiqueta">Mi participación</span>${libroActual.participacion}</div>` : '';
+  document.getElementById('libro-texto').innerHTML = part + (libroActual.resumen || '');  // el resumen lo escribe Juanjo (admite <p>)
   document.getElementById('btn-indice').textContent = 'Ver índice';
 }
 function alternarIndice() {
