@@ -1,253 +1,372 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Formación | Juanjo Vergara</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --color-text: #1a1a1a;
-      --color-accent: #e60000;
-      --header-height: 90px; 
-      --font-principal: 'Roboto', sans-serif;
-      --max-width-content: 1000px; 
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-principal);
-      background: #fff;
-      color: var(--color-text);
-      overflow-x: hidden;
-      line-height: 1.8;
-    }
-
-    /* --- ESTRUCTURA --- */
-    .page {
-      max-width: var(--max-width-content);
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    .section-container {
-      border-top: 1px solid #e8e8e8;
-      padding: 50px 0; 
-    }
-
-    .hero { padding: 70px 0 50px; }
-
-    .hero-label {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .hero-title {
-      font-size: 52px; 
-      font-weight: 700;
-      color: #1a1a1a;
-      line-height: 1.1;
-      letter-spacing: -1px;
-      margin-bottom: 25px;
-    }
-
-    .hero-title em { font-style: italic; color: var(--color-accent); }
-
-    .hero-sub {
-      font-size: 18px;
-      color: #666;
-      width: 100%;
-    }
-
-    /* --- LÍNEAS FORMATIVAS --- */
-    .courses-header { margin-bottom: 35px; }
-    .courses-header h2 {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #888;
-    }
-
-    .course-item {
-      border-top: 1px solid #e8e8e8;
-      padding: 35px 0;
-      display: grid;
-      grid-template-columns: 40px 1fr auto;
-      gap: 0 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: all 0.3s ease;
-    }
-
-    .course-item:last-child { border-bottom: 1px solid #e8e8e8; }
-
-    .course-num { font-size: 12px; color: #ccc; font-weight: 500; padding-top: 4px; }
-    .course-tag { font-size: 10px; text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px; font-weight: 700; }
-    .course-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-    .course-desc { font-size: 15px; color: #555; }
-
-    /* Estilo de la flecha: Limpio y solo color */
-    .course-arrow {
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #bbb;
-      transition: color 0.3s ease;
-      font-size: 24px;
-      text-decoration: none; /* Evita que la flecha se subraye al ser un enlace */
-    }
-
-    .course-item:hover .course-arrow { 
-      color: var(--color-accent); 
-    }
-
-    /* --- MODALIDADES --- */
-    .modalities { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-    .modality-card { background: #f7f7f7; padding: 40px; border-radius: 8px; }
-    .modality-icon { width: 40px; height: 40px; background: var(--color-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-    .modality-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
-
-    /* --- QUOTE --- */
-    .quote-band { background: #1a1a1a; padding: 60px 40px; margin: 0 -40px; }
-    .quote-band blockquote { font-size: 26px; color: #fff; font-style: italic; border-left: 3px solid var(--color-accent); padding-left: 30px; }
-    .quote-band cite { display: block; margin-top: 18px; font-size: 12px; color: #888; text-transform: uppercase; padding-left: 30px; }
-
-    /* --- CTA --- */
-    .cta-section { padding: 60px 0 80px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e8e8e8; }
-    .cta-btn { background: var(--color-accent); color: #fff; padding: 15px 35px; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 4px; text-transform: uppercase; }
-
-
-
-    /* --- MÓVIL --- */
-    @media (max-width: 900px) {
-      .page { padding: 0 20px; }
-      .modalities { grid-template-columns: 1fr; gap: 20px; }
-      .modality-card { padding: 28px 24px; }
-      .cta-section { flex-direction: column; align-items: flex-start; gap: 24px; }
-      .quote-band { margin: 0 -20px; padding: 44px 24px; }
-      .quote-band blockquote { font-size: 21px; padding-left: 20px; }
-      .quote-band cite { padding-left: 20px; }
-    }
-  </style>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/comun/menu.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formación | Juanjo Vergara</title>
+<meta name="description" content="Formación a medida para centros educativos con Juanjo Vergara: enfoque de proyectos, evaluación auténtica y metodologías activas, presencial u online.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formación a medida | Juanjo Vergara">
+<meta property="og:description" content="Formación a medida para centros educativos con Juanjo Vergara: enfoque de proyectos, evaluación auténtica y metodologías activas, presencial u online.">
+<meta property="og:url" content="https://juanjovergara.com/formacion.html">
+<link rel="canonical" href="https://juanjovergara.com/formacion.html">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--text:#1a1a1a;--rojo:#e60000;--link:#d65a47;--crema:#fcf9eb}
+body{font-family:'Roboto',sans-serif;background:#fff;color:var(--text);line-height:1.7;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.page{max-width:1100px;margin:0 auto;padding:0 40px}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);margin-bottom:14px;font-weight:600}
+h2{font-weight:300;font-size:40px;color:var(--rojo);line-height:1.1;margin-bottom:10px}
+.intro{font-size:17px;color:#555;max-width:58ch;margin-bottom:34px}
+section{padding:70px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center;padding:70px 0 60px}
+h1{font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1.08;letter-spacing:-1px;margin-bottom:24px}
+h1 em{font-style:italic;color:var(--rojo)}
+.sub{font-size:18px;color:#555;margin-bottom:28px}
+.sello{display:inline-flex;align-items:center;gap:12px;background:var(--rojo);color:#fff;border-radius:999px;padding:10px 22px 10px 12px;font-weight:500}
+.sello i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--rojo);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.carta{position:relative;padding:44px 40px 34px;color:#3b2a1a;font-family:'IM Fell English',Georgia,serif;background:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.55),transparent 45%),radial-gradient(ellipse at 85% 90%,rgba(120,80,30,.18),transparent 50%),radial-gradient(circle at 78% 22%,rgba(140,90,40,.10) 0 38px,transparent 40px),radial-gradient(circle at 78% 22%,transparent 0 40px,rgba(140,90,40,.12) 41px 43px,transparent 44px),repeating-linear-gradient(0deg,rgba(90,60,20,.025) 0 2px,transparent 2px 4px),#efe2c2;box-shadow:0 22px 50px rgba(60,40,10,.25),inset 0 0 60px rgba(120,80,30,.28);transform:rotate(2deg);border-radius:2px}
+.carta::before{content:"";position:absolute;inset:12px;border:2px solid #6b4a2b;pointer-events:none}
+.carta::after{content:"";position:absolute;inset:17px;border:1px solid #6b4a2b;pointer-events:none}
+.carta .orla{text-align:center;color:#8b1e12;font-size:20px;letter-spacing:.3em;line-height:1}
+.carta h3{text-align:center;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:30px;color:#2b1d10;margin:6px 0 0;letter-spacing:.02em}
+.carta .bajo{text-align:center;font-style:italic;font-size:15px;color:#6b4a2b;margin:2px 0 14px}
+.carta .raya{display:flex;align-items:center;gap:10px;color:#8b1e12;margin:0 0 14px;font-size:14px}
+.carta .raya::before,.carta .raya::after{content:"";flex:1;border-top:1px solid #6b4a2b}
+.plato{display:flex;align-items:baseline;gap:8px;font-size:18px;padding:5px 0}
+.plato span:first-child{white-space:nowrap}
+.plato .puntos{flex:1;border-bottom:2px dotted #8a6a45;transform:translateY(-5px);min-width:14px}
+.plato .precio{color:#8b1e12;font-style:italic;white-space:nowrap;font-size:16px}
+.carta .pie{text-align:center;font-size:15px;color:#6b4a2b;margin-top:16px;font-style:italic}
+.carta .firma{text-align:center;font-family:'Playfair Display',serif;font-style:italic;color:#8b1e12;font-size:14px;margin-top:4px}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;position:relative}
+.pasos::before{content:"";position:absolute;top:32px;left:16%;right:16%;border-top:2px dashed #f0b9b0}
+.paso{text-align:center;position:relative}
+.paso .circ{width:64px;height:64px;border-radius:50%;background:#fff;border:2px solid var(--rojo);color:var(--rojo);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative}
+.paso .circ svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.paso h3{font-size:19px;margin-bottom:6px}
+.paso p{font-size:15px;color:#555;max-width:30ch;margin:0 auto}
+.formatos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.formatos span{font-size:14px;border:1px solid #ddd;border-radius:999px;padding:7px 16px;color:#444;background:#fff;display:inline-flex;align-items:center;gap:8px}
+.formatos svg{width:16px;height:16px;stroke:var(--rojo);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gris{background:#f7f7f7}
+.lineas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.linea{background:#fff;border:1px solid #ececec;border-radius:10px;padding:28px 26px 24px;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s;min-height:250px}
+.linea:hover,.linea:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08);border-color:var(--rojo);outline:none}
+.linea .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.linea .ico{width:54px;height:54px;border-radius:12px;background:#fdecea;color:var(--rojo);display:flex;align-items:center;justify-content:center}
+.linea .ico svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.linea .n{font-size:34px;font-weight:300;color:#e5e5e5;line-height:1}
+.linea .tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--rojo);font-weight:700;margin-bottom:6px}
+.linea h3{font-size:18px;line-height:1.3;margin-bottom:8px}
+.linea p{font-size:14px;color:#666;line-height:1.55;margin-bottom:14px}
+.linea .mas{margin-top:auto;color:var(--link);font-weight:600;font-size:14px}
+.velo{position:fixed;inset:0;background:rgba(20,20,20,.5);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:10000}
+.velo.ver{opacity:1;pointer-events:auto}
+.ficha{background:#fff;border-radius:12px;max-width:620px;width:100%;max-height:calc(100vh - 40px);overflow:auto;padding:36px 38px 30px;position:relative;transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.velo.ver .ficha{transform:none}
+.ficha .ico{width:54px;height:54px;border-radius:12px;background:#fdecea;color:var(--rojo);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ficha .ico svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ficha .tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--rojo);font-weight:700;margin-bottom:6px}
+.ficha h3{font-size:24px;line-height:1.25;margin-bottom:14px}
+.ficha p{font-size:16px;color:#444;margin-bottom:22px}
+.ficha .alacarta{background:var(--crema);border-left:3px solid var(--rojo);padding:12px 16px;font-size:14px;color:#6b5a1a;margin-bottom:24px}
+.btn{display:inline-block;background:var(--rojo);color:#fff;padding:14px 30px;font-size:13px;font-weight:700;border-radius:4px;text-transform:uppercase;letter-spacing:.03em}
+.cerrar{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#f2f2f2;cursor:pointer;font-size:18px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 0 80px}
+.cta h3{font-size:26px;font-weight:300;color:var(--rojo)}
+.cta p{color:#555}
+@media(max-width:980px){
+ .lineas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .page{padding:0 20px}
+ .hero{grid-template-columns:1fr;gap:40px;padding:50px 0}
+ .carta{transform:none;padding:28px 22px 22px}
+ .pasos{grid-template-columns:1fr;gap:34px}
+ .pasos::before{display:none}
+ .lineas{grid-template-columns:1fr}
+ .linea{min-height:0}
+ h2{font-size:32px}
+ section{padding:50px 0}
+ .cta{flex-direction:column;align-items:flex-start}
+ .ficha{padding:30px 22px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+.compara{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:stretch}
+.compara .col{border-radius:10px;padding:28px 28px 22px}
+.compara h3{font-size:20px;margin-bottom:14px}
+.compara ul{list-style:none}
+.compara li{padding:10px 0 10px 34px;position:relative;border-top:1px solid rgba(0,0,0,.07);font-size:15px}
+.compara li::before{position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cat{background:#f3f3f3;color:#666}
+.cat h3{color:#777;text-decoration:line-through;text-decoration-color:#ccc}
+.cat li::before{content:"✕";background:#e2e2e2;color:#999}
+.med{background:#fff;border:2px solid var(--rojo);box-shadow:0 14px 30px rgba(230,0,0,.08)}
+.med h3{color:var(--rojo)}
+.med li::before{content:"✓";background:var(--rojo);color:#fff}
+.vs{align-self:center;font-size:13px;color:#aaa;font-style:italic}
+@media(max-width:760px){
+ .compara{grid-template-columns:1fr}
+ .vs{text-align:center}
+}
+@media(max-width:760px){
+ .carta{padding:38px 26px 28px}
+ .plato{font-size:16px}
+ .plato .precio{font-size:14px}
+}
+.fb-cab{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.06em;color:#cfc8b6;height:34px;align-items:center}
+.fb-sello{position:absolute;right:46px;bottom:12px;border:2px solid rgba(214,90,71,.8);color:rgba(214,90,71,.9);padding:2px 10px;font-size:13px;letter-spacing:.12em;transform:rotate(-6deg)}
+.etiqueta-f{position:relative;max-width:820px;margin:60px auto 60px;display:flex;filter:drop-shadow(0 16px 30px rgba(0,0,0,.25));transform:rotate(-11deg)}
+.ef-cuerpo{flex:1;position:relative;padding:22px 46px 48px 78px;color:#ece6d8;font-family:'Special Elite','Courier New',monospace;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(236,230,216,.16) 33px 34px),radial-gradient(ellipse at 80% 15%,rgba(255,255,255,.07),transparent 60%),#87867f;background-position:0 66px,0 0,0 0;clip-path:polygon(46px 0,100% 0,100% 100%,46px 100%,0 calc(100% - 46px),0 46px);border-radius:0 6px 6px 0}
+.ef-cuerpo::before{content:"";position:absolute;left:0;right:0;top:56px;border-top:2px solid #b4473a}
+.etiqueta-f .fb-cab{color:#d9d2c0}
+.etiqueta-f blockquote{font-size:clamp(18px,2.1vw,23px);line-height:34px;margin-top:26px}
+.etiqueta-f figcaption{text-align:right;font-size:16px;line-height:34px;color:#d9d2c0}
+.etiqueta-f .fb-sello{right:46px;bottom:12px}
+.etiqueta-f .ev-ojal,.etiqueta-f .ev-cordel{z-index:3}
+@media(max-width:760px){
+ .ef-cuerpo{padding:22px 22px 52px 56px}
+ .etiqueta-f{transform:rotate(-7deg);margin:50px 10px 50px 50px}
+}
+.etiqueta-f .cordon{position:absolute;left:-113px;top:50%;width:170px;height:140px;margin-top:-70px;overflow:visible}
+.etiqueta-f .cordon.delante{z-index:4;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.35))}
+.etiqueta-f .cordon.detras{z-index:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.etiqueta-f .ef-cuerpo{z-index:1}
+.etiqueta-f .ev-ojal{z-index:3}
+@media(max-width:760px){
+ .etiqueta-f .cordon{left:-61px;width:110px;height:90.6px;margin-top:-45.3px}
+}
+.etiqueta-f .ev-aro{position:absolute;left:22px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:4px solid #b9a57c;z-index:6;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.etiqueta-f.peq{max-width:440px;margin:30px 10px 30px 90px;transform:rotate(-8deg)}
+.etiqueta-f.peq .ef-cuerpo{padding:14px 26px 34px 60px;background-size:auto;background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(236,230,216,.16) 25px 26px),radial-gradient(ellipse at 80% 15%,rgba(255,255,255,.07),transparent 60%),#87867f;background-position:0 46px,0 0,0 0;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 calc(100% - 34px),0 34px)}
+.etiqueta-f.peq .ef-cuerpo::before{top:40px;left:11px;right:11px}
+.etiqueta-f.peq .fb-cab{font-size:11px;height:26px}
+.etiqueta-f.peq blockquote{font-size:15px;line-height:26px;margin-top:18px}
+.etiqueta-f.peq figcaption{font-size:12px;line-height:26px}
+.etiqueta-f.peq .fb-sello{font-size:10px;right:24px;bottom:8px;padding:1px 7px}
+.etiqueta-f.peq .cordon{left:-80px;width:120px;height:98.8px;margin-top:-49.4px}
+@media(max-width:760px){
+ .etiqueta-f.peq{margin:30px 0 30px 70px;transform:rotate(-6deg)}
+}
+.tag-sobre .etiqueta-f.peq{margin:0 -56px 0 0;transform:rotate(-15deg)}
+@media(max-width:760px){
+ .tag-sobre .etiqueta-f.peq{margin:0 -8px 0 46px;transform:rotate(-11deg)}
+}
+.ef-cuerpo .marco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ef-cuerpo{box-shadow:none}
+.etiqueta-f.peq .ef-cuerpo{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(40,35,25,.28) 100%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(236,230,216,.16) 25px 26px),radial-gradient(ellipse at 80% 15%,rgba(255,255,255,.07),transparent 60%),#87867f;background-position:0 0,0 46px,0 0,0 0}
+.carta-flip{perspective:1600px;cursor:pointer;outline:none;transform:rotate(2deg);transition:transform .35s}
+.carta-flip:hover,.carta-flip:focus-visible{transform:rotate(1deg) translateY(-3px)}
+.carta-giro{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.carta-flip.vuelta .carta-giro{transform:rotateY(180deg)}
+.cara-c{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:none!important}
+.dorso-c{transform:rotateY(180deg)!important;padding:0!important;display:flex}
+.dc-scroll{position:absolute;inset:24px 22px;overflow-y:auto;padding:16px 18px 10px;scrollbar-width:thin;scrollbar-color:#b9a57c transparent;z-index:2}
+.dorso-c h4{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:#2b1d10;margin:14px 0 4px;line-height:1.3}
+.dorso-c p{font-size:15.5px;line-height:1.5;color:#3b2a1a}
+.dc-intro{font-style:italic;margin-bottom:4px}
+.dc-pie{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'Roboto',sans-serif;font-size:13px;margin-top:4px}
+.dc-link{color:#8b1e12;font-weight:600}
+.girar{font-family:'Roboto',sans-serif;font-size:12px;color:#8a6a45;text-align:center;margin-top:8px}
+.frente-c .girar{display:block}
+@media(max-width:760px){
+ .carta-flip{transform:none}
+ .dc-scroll{inset:20px 16px;padding:12px 10px}
+}
+html{scroll-behavior:smooth}
+.cursos-hechos{scroll-margin-top:70px}
+.hero-pie{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.hero-pie a{padding:12px 0;font-weight:700;color:#b3402e}
+.postales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:10px}
+.postal{display:grid;grid-template-columns:minmax(0,1fr) 124px;min-height:210px;border-radius:3px;background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.5),transparent 50%),radial-gradient(ellipse at 90% 95%,rgba(120,80,30,.14),transparent 55%),#f3e8cf;color:#3b2a1a;box-shadow:0 8px 22px rgba(60,40,10,.18);transform:rotate(-1deg);transition:transform .35s}
+.postal:nth-child(4n+2),.postal:nth-child(4n+3){transform:rotate(1deg)}
+.postal:hover,.postal:focus-visible{transform:translateY(-4px)}
+.postal .texto{display:flex;flex-direction:column;padding:22px;border-right:1px dashed #b9a57c}
+.postal .quien{font-size:13px;font-weight:500;color:#6b4a2b}
+.postal h3{margin:6px 0 14px;font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.28;color:#2b1d10}
+.postal .ver{margin-top:auto;font-size:14px;font-weight:700;color:#8b1e12}
+.postal:hover .ver{text-decoration:underline}
+.postal .esquina{display:flex;justify-content:flex-end;align-items:flex-start;padding:18px}
+.sello-postal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:98px;background:var(--c);color:#fff;outline:6px dotted #f3e8cf;outline-offset:-3px}
+.sello-postal b{font-family:'Playfair Display',Georgia,serif;font-size:20px;line-height:1.2}
+.sello-postal small{font-size:11px}
+.hueco{display:flex;align-items:center;justify-content:center;padding:10px 0 10px 60px}
+.hueco .etiqueta-f.peq{margin:0;transform:rotate(-6deg)}
+a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px solid #1b6fc2;outline-offset:3px}
+@media(max-width:760px){.postales{grid-template-columns:1fr;gap:24px}.postal{grid-template-columns:minmax(0,1fr) 112px;min-height:180px}.postal .esquina{padding:14px}.hueco{padding:24px 0 10px 56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/comun/menu.css">
 </head>
-<body id="top">
+<body>
+<script src="/comun/menu.js"></script>
 
-  <script src="/comun/menu.js"></script>
-
+<main>
 <div class="page">
-  <section class="hero">
-    <div class="hero-label">Formación</div>
-    <h1 class="hero-title">Aprende a <em>transformar</em> tu práctica docente</h1>
-    <p class="hero-sub">Programas y cursos en Aprendizaje Basado en Proyectos, evaluación auténtica y metodologías activas para educadores que quieren hacer el cambio desde la realidad de sus aulas.</p>
-  </section>
-
-  <section class="section-container">
-    <div class="courses-header"><h2>Líneas formativas</h2></div>
-    
-    <article class="course-item">
-      <span class="course-num">01</span>
-      <div class="course-body">
-        <div class="course-tag">ABP</div>
-        <div class="course-title">Aprendizaje Basado en Proyectos</div>
-        <p class="course-desc">El ABP como marco de pensamiento para un aprendizaje activo y creación de Situaciones Reales de Aprendizaje integradas en el currículo. El enfoque de proyectos debe armonizar los interes de aprendizaje del alumnado, las exigencias del currículo y su capacidad para impactar en las Escuelas y ls comunidades que las habitan de forma natural. Por eso solo tiene sentido hablar de ABP cuando lo entendemos como un Servicio a la Comunidad. La formación debe adaptarse a las necesdiades de cada centro y dotarles de herramientas par ello</p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-
-    <article class="course-item">
-      <span class="course-num">02</span>
-      <div class="course-body">
-        <div class="course-tag">Evaluación</div>
-        <div class="course-title">Modelos de evaluación auténtica y formativa</div>
-        <p class="course-desc">Herramientas prácticas para evaluar: portafolios, rúbricas y rutinas de pensamiento aplicadas al aula. ¿Qué puede aportar la tecnología a la evaluación? ¿Cómo integrar la Inteligencia ASrtificial en los procesos humanos de evaluación docente? ¿Cómo integrar la evaluación en el proyecto educativo?. La evaluación debe ser un eje que recorre todo el proyecto: los docentes necesitan evaluar, el alumnado que esta sea una herramienta de aprendizaje y mejora contínua</p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-
-    <article class="course-item">
-      <span class="course-num">03</span>
-      <div class="course-body">
-        <div class="course-tag">Programación</div>
-        <div class="course-title">Cómo pronarrar tus clases. La programación didáctica al servicio del aprendizaje activo. </div>
-        <p class="course-desc">Aprendemos gracias a las historias. La humanidad comenzó aprendiendo al calor de historias narradas frente a una hoguera. ¿Cómo programar un diseño didáctico comprometido con los intereses y necesidades de tu alumnado? ¿Cómo adaptar la programación didáctica a un modelo narrativo de la enseñanza? La clave de un proyecto educativo no está en motivar a tu alumnado, sino en convertirles en protagonistas de la aventura de aprender.</p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-
-    <article class="course-item">
-      <span class="course-num">04</span>
-      <div class="course-body">
-        <div class="course-tag">Metodología</div>
-        <div class="course-title">Herramientas prácticas para la enseñanza: tecnología y creatividad</div>
-        <p class="course-desc">Cómo llenar la mochila de recursos para disparar tu proyecto educativo. ¿Qué aporta la Inteligencia Artificial a cada Fase de un proyecto educativo?. El día a día del cambio en tus clases exige que te ofrezcan herramientas sencillas para hacerlo: recursos técnicos, uso de la creatividad, dinámicas grupales y estructuras cooperativas sencillas de aprender y usar en tus clases. Cada fase de un proyecto educativo debe empzar con la mochila llena de actividades, recursos y materiales </p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-
-    <article class="course-item">
-      <span class="course-num">05</span>
-      <div class="course-body">
-        <div class="course-tag">Estrategia</div>
-        <div class="course-title">Dirección de proyectos de innovación educativa</div>
-        <p class="course-desc">Formación destinada a equipos directivos y de coordinación pedagógica. Herramientas de liderazgo y gestión del cambio para implementar de forma sostenible proyectos de innovación, coordinar las diferentes etapas del centro y movilizar al claustro hacia un marco educativo común. Impulsar la innovación en un centro exige hacer equilibrios entre docentes, familias, alumnado, entidades y asociaciones. Supone demostrar que sumarse al cambio es sencillo y gratificante. La gestión de la ilusión, la red de relaciones personales e institucionales, la organización de funciones, la rendición de cuentas son tareas fundamentales para impulsar la gestión de tu centro.</p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-
-    <article class="course-item">
-      <span class="course-num">06</span>
-      <div class="course-body">
-        <div class="course-tag">Ponencias</div>
-        <div class="course-title">Conferencias y Encuentros pedagógicos</div>
-        <p class="course-desc">Espacios de inspiración y reflexión colectiva sobre los nuevos retos de la educación del presente y el futuro. El ABP como motor de cambio en las escuelas que se comprometen con la inclusión. Charlas dinámicas orientadas a congresos, instituciones, familias y centros educativos, enfocadas en ofrecer razones, marcos teóricos claros y ejemplos reales para impulsar el cambio escolar. A lo largo de los años he tenido ocasión de participar en cursos y eventos en distintos países. En ellos he aprendido que es posible crear un espacio de reflexión y emoción compartida en torno a la educación que nos mueve </p>
-      </div>
-      <a href="index.html#contacto" class="course-arrow">→</a>
-    </article>
-  </section>
-
-  <section class="section-container">
-    <div class="modalities">
-      <div class="modality-card">
-        <div class="modality-icon"><svg viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Online y semipresencial</h3>
-        <p>Formaciones diseñadas a medida para centros educativos, adaptadas a sus necesidades y contextos específicos.</p>
-      </div>
-      <div class="modality-card">
-        <div class="modality-icon"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-        <h3>Formación a la carta</h3>
-        <p>Programas disponibles para centros, congresos o instituciones. Los cursos y conferencias deben adaptarse a tus necesidades.</p>
-      </div>
+  <header class="hero">
+    <div>
+      <div class="label">Formación</div>
+      <h1>Formación <em>a medida</em> de tu centro</h1>
+      <p class="sub">No ofrezco cursos de catálogo. Cada formación se diseña desde cero a partir de lo que necesitan tu centro, tu equipo y tu alumnado: enfoque de proyectos, evaluación auténtica y metodologías activas para hacer el cambio desde la realidad de vuestras aulas.</p>
+      <div class="hero-pie"><span class="sello"><i>✓</i>Ningún curso se repite: cada uno se diseña para vosotros</span><a href="#cursos">Mira cinco que ya he escrito ↓</a></div>
     </div>
-  </section>
-
-  <section class="quote-band">
-    <blockquote>Los docentes no necesitan razones para el cambio, lo que precisan son herramientas sencillas para llevarlo a cabo.</blockquote>
-    <cite>— Juanjo Vergara</cite>
-  </section>
-
-  <section class="cta-section">
-    <div class="cta-text">
-      <h3>¿Hablamos de tu proyecto?</h3>
-      <p>Diseño programas de formación ajustados a cada centro y equipo docente.</p>
+    <div class="carta-flip" role="button" tabindex="0" aria-label="Dar la vuelta a la carta de formación"><div class="carta-giro">
+  <div class="carta cara-c frente-c">
+      <div class="orla">❦</div><h3>Carta de formación</h3>
+      <p class="bajo">Cocina de autor, de temporada</p><div class="raya">✦</div>
+      <div class="plato"><span>Enfoque de proyectos</span><span class="puntos"></span><span class="precio">dime qué necesitas</span></div><div class="plato"><span>Evaluación auténtica</span><span class="puntos"></span><span class="precio">hablamos</span></div><div class="plato"><span>Narrar el aprendizaje</span><span class="puntos"></span><span class="precio">lo pensamos juntos</span></div><div class="plato"><span>Tecnología y creatividad</span><span class="puntos"></span><span class="precio">a tu medida</span></div><div class="plato"><span>Dirección e innovación</span><span class="puntos"></span><span class="precio">tú eliges</span></div><div class="plato"><span>Conferencias</span><span class="puntos"></span><span class="precio">consúltame</span></div>
+      <div class="raya">✦</div><p class="pie">Ningún plato sale igual: se cocina para cada centro</p><p class="firma">— Juanjo Vergara —</p><p class="girar">Pulsa la carta para leer la receta ↻</p>
     </div>
-    <a href="index.html#contacto" class="cta-btn">Contactar</a>
-  </section>
-
+      <div class="carta cara-c dorso-c">
+        <div class="dc-scroll">
+          <div class="orla">❦</div><h3>La metáfora del menú</h3>
+          <p class="bajo">De «Diseñar situaciones para el aprendizaje reales»</p><div class="raya">✦</div>
+          <p class="dc-intro">Cocinar una clase exige que tengas en cuenta muchos factores. Intentaré describirte los que considero ingredientes indispensables:</p>
+          <h4>Ingrediente 1: El plato está al alcance del invitado.</h4><p>Conecta los contenidos que deseas abordar con la “primera persona” de tu alumnado ¿dónde pueden ver en sus vidas los contenidos que vas a tratar? ¿qué dicen de ellos?</p><h4>Ingrediente 2: El menú me gusta.</h4><p>Aceptar el reto que supone la situación de aprendizaje que planteas supone un valor añadido para tus alumnos. ¿Les interesa el detonante que has planteado? ¿el reto aporta algo significativo en las vidas concretas de tu alumnado?</p><h4>Ingrediente 3: Comemos con amigos.</h4><p>Una comida solitaria es siempre peor que una cena en grupo. El diseño didáctico mejora si crea experiencias de aprendizaje en los que distintas personas recorren un camino juntos.</p><h4>Ingrediente 4: Mejor un <i>bufet</i> que no un plato cerrado.</h4><p>Un buen diseño didáctico no puede excluir la posibilidad de elección de tu alumnado. El detonante que suscita una situación de aprendizaje debe ser lo suficientemente abierto para que los aprendices puedan elegir su menú de forma variada sabiendo que van a tener el mismo aporte alimenticio. Dicho de otra forma, deben poder recorrer distintos caminos de indagación y acción que les exija trabajar los mismos contenidos curriculares pudiendo llegar a distintas acciones finales como resultado del reto planteado.</p><h4>Ingrediente 5: El plato es variado. ¿Un plato combinado?</h4><p>Vivimos un mundo híbrido y global. La información puede llegar por diversos canales -físicos o virtuales-, los caminos a recorrer para la resolución del reto también, así como la acción final que da solución al proceso planteado. Es necesario tener en cuenta los distintos estilos de aprendizaje de cada persona, la variabilidad en su acceso y la libertad de elección de los mismo en términos de equidad y riqueza en el recorrido del aprendizaje.</p><h4>Ingrediente 6: Prefiero una cena divertida que una comida de trabajo.</h4><p>Incorpora lo lúdico como un valor en sí. El aprendizaje debe producir placer y esto no es incompatible con el esfuerzo. Es necesario hacer comprender a alumnado y docentes que es posible obtener un gran placer dedicando un importante esfuerzo al compromiso con un reto o situación planteada. Esto no es incompatible.</p>
+          <div class="raya">✦</div>
+          <p class="dc-pie"><a href="/blog/disenar-situaciones-para-el-aprendizaje-reales/" class="dc-link">Leer el artículo completo →</a><span class="girar">↺ volver a la carta</span></p>
+        </div>
+      </div>
+    </div></div>
+  </header>
 </div>
 
+<section style="border-top:1px solid #eee;padding-bottom:30px">
+  <div class="page">
+    <div class="label">El valor añadido</div>
+    <h2>No es un curso hecho. Es el vuestro.</h2>
+    <p class="intro">La diferencia entre un curso de catálogo y una formación pensada para tu centro.</p>
+    <div class="compara">
+      <div class="col cat"><h3>Curso de catálogo</h3>
+        <ul><li>El mismo contenido para todos los centros</li><li>Horas y formato fijos</li><li>Ejemplos de otras aulas</li><li>Termina el último día</li></ul></div>
+      <div class="vs">frente a</div>
+      <div class="col med"><h3>Formación a medida</h3>
+        <ul><li>Parte de vuestras necesidades reales</li><li>Duración, formato y modalidad que os encajan</li><li>Se trabaja con vuestros proyectos y vuestro alumnado</li><li>Acompañamiento para que el cambio se sostenga</li></ul></div>
+    </div>
+  </div>
+</section>
+<section style="border-top:1px solid #eee">
+  <div class="page">
+    <div class="label">Cómo trabajamos</div>
+    <h2>Cómo diseñamos tu formación</h2>
+    <p class="intro">Tres pasos, siempre contigo.</p>
+    <div class="pasos">
+      <div class="paso"><div class="circ"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Escuchamos</h3><p>Hablamos de tu centro, tu equipo y lo que queréis conseguir.</p></div>
+      <div class="paso"><div class="circ"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>Diseñamos a medida</h3><p>Contenidos, duración, formato y modalidad, elegidos juntos.</p></div>
+      <div class="paso"><div class="circ"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg></div><h3>Formamos y acompañamos</h3><p>La formación llega al aula, con seguimiento para que el cambio se sostenga.</p></div>
+    </div>
+    <div class="formatos">
+      <span><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg>Presencial</span>
+      <span><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Online</span>
+      <span><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>Semipresencial</span>
+      <span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>Talleres</span>
+      <span><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6-9 6z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>Cursos</span>
+      <span><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>Seminarios en el centro</span>
+      <span><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Conferencias</span>
+    </div>
+  </div>
+</section>
+
+<section class="gris">
+  <div class="page">
+    <div class="label">Líneas formativas</div>
+    <h2>Puntos de partida</h2>
+    <p class="intro">No son cursos cerrados: son temas desde los que empezar a diseñar. Se combinan y se adaptan a cualquier etapa, duración y modalidad. Pulsa uno para ver ideas.</p>
+    <div class="lineas" id="lineas"></div>
+  </div>
+</section>
+
+<section id="cursos" class="cursos-hechos">
+  <div class="page">
+    <div class="label">Diseñados a medida para instituciones</div>
+    <h2>Ejemplos que ya funcionan</h2>
+    <p class="intro">Cada uno de estos cursos online nació a medida de una institución y de sus docentes. Muestran cómo trabajo.</p>
+    <div class="postales">
+      <a class="postal" href="/publicaciones/#oei-aprendizaje-basado-en-proyectos"><span class="texto"><span class="quien">OEI · México</span><h3>El Aprendizaje Basado en Proyectos: la metodología ideal para educar a los nuevos ciudadanos globales</h3><span class="ver">Ver la ficha del curso →</span></span><span class="esquina"><span class="sello-postal" style="--c:#1f6480"><b>OEI</b><small>Curso online</small></span></span></a>
+      <a class="postal" href="/publicaciones/#detonantes-situaciones-de-aprendizaje"><span class="texto"><span class="quien">Junta de Andalucía · Jaén</span><h3>Detonantes en situaciones de aprendizaje</h3><span class="ver">Ver la ficha del curso →</span></span><span class="esquina"><span class="sello-postal" style="--c:#121212"><b>JA</b><small>Curso online</small></span></span></a>
+      <a class="postal" href="/publicaciones/#metodologias-activas"><span class="texto"><span class="quien">Universidad Pontificia de Salamanca</span><h3>Las metodologías activas: ¿cómo llevar la innovación a tu aula?</h3><span class="ver">Ver la ficha del curso →</span></span><span class="esquina"><span class="sello-postal" style="--c:#2f6db0"><b>UPSA</b><small>Curso online</small></span></span></a>
+      <a class="postal" href="/publicaciones/#herramientas-aula-mentor"><span class="texto"><span class="quien">INTEF · Aula Mentor</span><h3>Herramientas para el aprendizaje en educación formal y no formal: el enfoque de proyectos</h3><span class="ver">Ver la ficha del curso →</span></span><span class="esquina"><span class="sello-postal" style="--c:#b8322a"><b>INTEF</b><small>Curso online</small></span></span></a>
+      <a class="postal" href="/publicaciones/#sm-chile-aprendizaje-basado-en-proyectos"><span class="texto"><span class="quien">SM Chile</span><h3>El Aprendizaje Basado en Proyectos</h3><span class="ver">Ver la ficha del curso →</span></span><span class="esquina"><span class="sello-postal" style="--c:#d10a11"><b>SM</b><small>Curso online</small></span></span></a>
+      <div class="hueco"><figure class="etiqueta-f peq">
+    
+      <svg class="cordon delante" viewBox="0 0 170 140" aria-hidden="true"><defs><filter id="lanaB" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter><clipPath id="agujeroB"><circle cx="146" cy="70" r="10"/></clipPath><radialGradient id="sombraAgB" cx="45%" cy="35%" r="60%"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.45)"/></radialGradient></defs>
+<g filter="url(#lanaB)"><path d="M10.0 24.0 L11.2 24.7 L12.4 25.4 L13.6 26.0 L14.9 26.7 L16.1 27.3 L17.4 28.0 L18.6 28.6 L19.9 29.2 L21.2 29.8 L22.5 30.4 L23.8 31.0 L25.1 31.5 L26.4 32.1 L27.7 32.6 L29.0 33.2 L30.3 33.7 L31.7 34.2 L33.0 34.7 L34.4 35.2 L35.7 35.7 L37.1 36.2 L38.4 36.7 L39.8 37.1 L41.2 37.6 L42.5 38.1 L43.9 38.5 L45.3 39.0 L46.7 39.4 L48.1 39.8 L49.5 40.2 L50.9 40.7 L52.3 41.1 L53.7 41.5 L55.1 41.9 L56.5 42.3 L58.0 42.7 L59.4 43.1 L60.8 43.5 L62.2 43.9 L63.6 44.3 L65.1 44.7 L66.5 45.1 L67.9 45.5 L69.3 45.8 L70.8 46.2 L72.2 46.6 L73.6 47.0 L75.0 47.4 L76.4 47.7 L77.9 48.1 L79.3 48.5 L80.7 48.9 L82.1 49.3 L83.5 49.6 L85.0 50.0 L86.4 50.4 L87.8 50.8 L89.2 51.2 L90.6 51.6 L92.0 52.0 L92.0 52.0 L93.0 52.3 L94.0 52.6 L95.0 52.9 L95.9 53.2 L96.9 53.5 L97.8 53.8 L98.8 54.1 L99.7 54.4 L100.6 54.7 L101.5 55.0 L102.4 55.3 L103.3 55.6 L104.2 55.9 L105.1 56.2 L105.9 56.5 L106.8 56.8 L107.6 57.1 L108.5 57.3 L109.3 57.6 L110.1 57.9 L110.9 58.2 L111.7 58.5 L112.5 58.8 L113.3 59.1 L114.1 59.4 L114.9 59.6 L115.6 59.9 L116.4 60.2 L117.1 60.5 L117.9 60.8 L118.6 61.0 L119.3 61.3 L120.1 61.6 L120.8 61.8 L121.5 62.1 L122.2 62.4 L122.9 62.6 L123.5 62.9 L124.2 63.2 L124.9 63.4 L125.6 63.7 L126.2 63.9 L126.9 64.2 L127.5 64.4 L128.1 64.7 L128.8 64.9 L129.4 65.1 L130.0 65.4 L130.6 65.6 L131.2 65.8 L131.8 66.1 L132.4 66.3 L133.0 66.5 L133.6 66.7 L134.2 67.0 L134.8 67.2 L135.3 67.4 L135.9 67.6 L136.4 67.8 L137.0 68.0" fill="none" stroke="#7d1611" stroke-width="12" stroke-linecap="round"/><line x1="13.0" y1="19.5" x2="12.7" y2="31.7" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="15.8" y1="21.1" x2="15.8" y2="33.3" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="18.6" y1="22.6" x2="18.9" y2="34.7" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="21.4" y1="24.0" x2="22.0" y2="36.1" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="24.3" y1="25.3" x2="25.2" y2="37.5" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="27.2" y1="26.6" x2="28.3" y2="38.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="30.2" y1="27.8" x2="31.5" y2="39.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="33.2" y1="29.0" x2="34.7" y2="41.1" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="36.2" y1="30.2" x2="37.9" y2="42.2" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="39.2" y1="31.2" x2="41.1" y2="43.3" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="42.3" y1="32.3" x2="44.3" y2="44.3" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="45.4" y1="33.3" x2="47.5" y2="45.3" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="48.5" y1="34.3" x2="50.7" y2="46.3" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="51.6" y1="35.2" x2="53.9" y2="47.2" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="54.7" y1="36.2" x2="57.1" y2="48.1" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="57.9" y1="37.1" x2="60.3" y2="49.0" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="61.0" y1="38.0" x2="63.5" y2="49.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="64.2" y1="38.8" x2="66.7" y2="50.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="67.3" y1="39.7" x2="69.9" y2="51.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="70.5" y1="40.6" x2="73.1" y2="52.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="73.7" y1="41.4" x2="76.3" y2="53.3" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="76.9" y1="42.3" x2="79.5" y2="54.2" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="80.1" y1="43.1" x2="82.7" y2="55.0" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="83.3" y1="44.0" x2="85.9" y2="55.9" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="86.5" y1="44.9" x2="89.0" y2="56.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="89.7" y1="45.7" x2="92.1" y2="57.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="93.0" y1="46.7" x2="95.2" y2="58.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="96.2" y1="47.6" x2="98.3" y2="59.6" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="99.4" y1="48.6" x2="101.4" y2="60.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="102.6" y1="49.6" x2="104.5" y2="61.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="105.8" y1="50.7" x2="107.5" y2="62.7" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="108.9" y1="51.8" x2="110.6" y2="63.8" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="112.1" y1="52.9" x2="113.7" y2="64.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="115.2" y1="54.0" x2="116.7" y2="66.1" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="118.3" y1="55.2" x2="119.8" y2="67.2" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="121.5" y1="56.3" x2="122.9" y2="68.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="124.6" y1="57.5" x2="125.9" y2="69.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="127.6" y1="58.7" x2="129.0" y2="70.8" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="130.7" y1="59.9" x2="132.1" y2="71.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><path d="M10.0 24.0 q-6.4 2.6 -12.7 2.2" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M10.0 24.0 q-5.5 0.5 -11.1 -2.0" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M10.0 24.0 q-4.5 -0.6 -9.1 -4.2" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M10.0 24.0 q-4.2 -2.4 -8.4 -7.8" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M10.0 24.0 q-3.0 -4.4 -6.0 -11.7" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+<g clip-path="url(#agujeroB)"><circle cx="146" cy="70" r="10" fill="#f4f1ea"/><g filter="url(#lanaB)"><path d="M134.0 67.0 L134.3 67.1 L134.7 67.2 L135.0 67.3 L135.4 67.4 L135.7 67.5 L136.0 67.6 L136.4 67.7 L136.7 67.9 L137.0 68.0 L137.3 68.1 L137.6 68.2 L138.0 68.4 L138.3 68.5 L138.6 68.6 L138.9 68.8 L139.2 68.9 L139.5 69.0 L139.8 69.2 L140.0 69.3 L140.3 69.5 L140.6 69.6 L140.9 69.8 L141.2 70.0 L141.4 70.1 L141.7 70.3 L142.0 70.5 L142.2 70.7 L142.5 70.9 L142.7 71.1 L143.0 71.2 L143.2 71.5 L143.5 71.7 L143.7 71.9 L144.0 72.1 L144.2 72.3 L144.4 72.5 L144.7 72.8 L144.9 73.0 L145.1 73.3 L145.3 73.5 L145.5 73.8 L145.8 74.0 L146.0 74.3 L146.2 74.6 L146.4 74.9 L146.6 75.2 L146.8 75.5 L147.0 75.8 L147.1 76.1 L147.3 76.4 L147.5 76.7 L147.7 77.1 L147.9 77.4 L148.0 77.7 L148.2 78.1 L148.4 78.5 L148.5 78.8 L148.7 79.2 L148.8 79.6 L149.0 80.0" fill="none" stroke="#4a0e0a" stroke-width="12" stroke-linecap="round"/><line x1="136.5" y1="62.0" x2="137.8" y2="74.1" stroke="#8c2a20" stroke-width="2.3" stroke-linecap="round"/><line x1="140.3" y1="63.3" x2="140.0" y2="75.5" stroke="#5e130e" stroke-width="2.3" stroke-linecap="round"/><line x1="144.1" y1="65.2" x2="141.7" y2="77.1" stroke="#8c2a20" stroke-width="2.3" stroke-linecap="round"/><line x1="147.5" y1="67.8" x2="143.0" y2="79.1" stroke="#5e130e" stroke-width="2.3" stroke-linecap="round"/><line x1="150.4" y1="71.0" x2="144.0" y2="81.3" stroke="#8c2a20" stroke-width="2.3" stroke-linecap="round"/></g><circle cx="146" cy="70" r="10" fill="url(#sombraAgB)"/></g>
+<circle cx="146" cy="70" r="10" fill="none" stroke="rgba(40,38,34,.55)" stroke-width="1.4"/><path d="M137 66 A10 10 0 0 1 152 62" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+</svg>
+      <svg class="cordon detras" viewBox="0 0 170 140" aria-hidden="true"><defs><filter id="lana2B" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#lana2B)"><path d="M146.0 72.0 L145.2 72.9 L144.4 73.8 L143.5 74.6 L142.7 75.5 L141.8 76.3 L140.9 77.1 L140.0 77.9 L139.1 78.7 L138.2 79.5 L137.2 80.2 L136.3 80.9 L135.3 81.7 L134.3 82.4 L133.3 83.1 L132.3 83.8 L131.3 84.4 L130.3 85.1 L129.2 85.7 L128.2 86.3 L127.1 87.0 L126.0 87.6 L125.0 88.2 L123.9 88.7 L122.8 89.3 L121.7 89.9 L120.5 90.4 L119.4 91.0 L118.3 91.5 L117.1 92.0 L116.0 92.5 L114.8 93.0 L113.7 93.5 L112.5 94.0 L111.4 94.4 L110.2 94.9 L109.0 95.3 L107.8 95.8 L106.6 96.2 L105.4 96.6 L104.2 97.0 L103.0 97.4 L101.8 97.8 L100.6 98.2 L99.4 98.6 L98.2 99.0 L97.0 99.4 L95.8 99.7 L94.5 100.1 L93.3 100.4 L92.1 100.8 L90.9 101.1 L89.7 101.5 L88.5 101.8 L87.2 102.1 L86.0 102.5 L84.8 102.8 L83.6 103.1 L82.4 103.4 L81.2 103.7 L80.0 104.0 L80.0 104.0 L78.8 104.3 L77.6 104.6 L76.4 104.9 L75.3 105.2 L74.1 105.5 L73.0 105.8 L71.8 106.1 L70.7 106.4 L69.6 106.7 L68.5 107.0 L67.4 107.4 L66.3 107.7 L65.2 108.0 L64.1 108.3 L63.1 108.7 L62.0 109.0 L61.0 109.3 L59.9 109.7 L58.9 110.0 L57.9 110.4 L56.8 110.7 L55.8 111.1 L54.8 111.5 L53.8 111.8 L52.8 112.2 L51.9 112.6 L50.9 113.0 L49.9 113.4 L49.0 113.8 L48.0 114.2 L47.1 114.7 L46.1 115.1 L45.2 115.6 L44.3 116.0 L43.3 116.5 L42.4 117.0 L41.5 117.4 L40.6 117.9 L39.7 118.4 L38.8 119.0 L37.9 119.5 L37.0 120.0 L36.2 120.6 L35.3 121.1 L34.4 121.7 L33.6 122.3 L32.7 122.9 L31.9 123.5 L31.0 124.1 L30.2 124.8 L29.3 125.4 L28.5 126.1 L27.7 126.8 L26.9 127.5 L26.0 128.2 L25.2 128.9 L24.4 129.7 L23.6 130.4 L22.8 131.2 L22.0 132.0" fill="none" stroke="#7d1611" stroke-width="12" stroke-linecap="round"/><line x1="149.6" y1="76.2" x2="137.9" y2="72.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="147.1" y1="78.8" x2="135.7" y2="74.6" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="144.5" y1="81.2" x2="133.3" y2="76.5" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="141.8" y1="83.5" x2="130.8" y2="78.3" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="139.0" y1="85.7" x2="128.2" y2="80.0" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="136.1" y1="87.7" x2="125.6" y2="81.6" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="133.2" y1="89.6" x2="122.9" y2="83.2" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="130.2" y1="91.4" x2="120.2" y2="84.6" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="127.2" y1="93.1" x2="117.3" y2="86.0" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="124.1" y1="94.7" x2="114.5" y2="87.3" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="121.0" y1="96.2" x2="111.6" y2="88.5" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="117.9" y1="97.6" x2="108.6" y2="89.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="114.7" y1="98.9" x2="105.6" y2="90.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="111.6" y1="100.1" x2="102.6" y2="91.9" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="108.4" y1="101.3" x2="99.6" y2="92.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="105.2" y1="102.4" x2="96.5" y2="93.9" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="102.0" y1="103.5" x2="93.4" y2="94.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="98.7" y1="104.5" x2="90.3" y2="95.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="95.5" y1="105.4" x2="87.2" y2="96.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="92.3" y1="106.4" x2="84.1" y2="97.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="89.1" y1="107.2" x2="80.9" y2="98.2" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="85.8" y1="108.1" x2="77.8" y2="99.0" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="82.6" y1="108.9" x2="74.6" y2="99.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="79.5" y1="109.7" x2="71.3" y2="100.6" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="76.3" y1="110.5" x2="68.1" y2="101.5" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="73.2" y1="111.3" x2="64.9" y2="102.5" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="70.1" y1="112.2" x2="61.6" y2="103.4" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="67.0" y1="113.1" x2="58.4" y2="104.5" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="63.9" y1="114.0" x2="55.2" y2="105.6" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="60.9" y1="115.0" x2="52.0" y2="106.7" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="57.9" y1="116.0" x2="48.8" y2="108.0" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="55.0" y1="117.1" x2="45.6" y2="109.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="52.1" y1="118.3" x2="42.5" y2="110.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="49.2" y1="119.6" x2="39.4" y2="112.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="46.4" y1="120.9" x2="36.3" y2="114.1" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="43.7" y1="122.4" x2="33.3" y2="115.9" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="41.0" y1="123.9" x2="30.4" y2="117.9" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="38.4" y1="125.5" x2="27.6" y2="119.9" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="35.8" y1="127.3" x2="24.8" y2="122.1" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><line x1="33.3" y1="129.1" x2="22.1" y2="124.4" stroke="#a52219" stroke-width="2.3" stroke-linecap="round"/><line x1="30.9" y1="131.1" x2="19.5" y2="126.8" stroke="#d04a3a" stroke-width="2.3" stroke-linecap="round"/><path d="M22.0 132.0 q-1.1 7.9 -2.2 12.7" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M22.0 132.0 q-2.8 6.4 -5.6 9.7" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M22.0 132.0 q-3.5 5.0 -7.1 7.1" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M22.0 132.0 q-5.1 4.1 -10.2 5.2" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M22.0 132.0 q-6.5 2.3 -13.1 1.6" stroke="#c23a2c" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></svg>
+    <div class="ef-cuerpo"><svg class="marco" viewBox="0 0 440 170" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="gastado"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs>
+<g filter="url(#gastado)" fill="none" vector-effect="non-scaling-stroke">
+<polygon points="36.5,6.0 434.0,6.0 434.0,164.0 36.5,164.0 6.0,136.0 6.0,34.0" stroke="#e9dfc3" stroke-width="1.6" vector-effect="non-scaling-stroke" opacity=".85"/>
+<polygon points="38.1,10.0 430.0,10.0 430.0,160.0 38.1,160.0 10.0,136.0 10.0,34.0" stroke="#e9dfc3" stroke-width=".8" vector-effect="non-scaling-stroke" opacity=".7"/>
+</g>
+<g fill="#e9dfc3" opacity=".8"><circle cx="426" cy="14" r="1.6"/><circle cx="426" cy="156" r="1.6"/></g></svg>
+      <div class="fb-cab"><span>VERGARA, Juanjo</span><span>Cita · 001</span></div>
+      <blockquote>Los docentes no necesitan razones para el cambio, lo que precisan son herramientas sencillas para llevarlo a cabo.</blockquote>
+      <figcaption>— Juanjo Vergara</figcaption>
+      <span class="fb-sello">A MEDIDA</span>
+    </div>
+  </figure></div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+  <div class="cta">
+    <div><h3>¿Diseñamos tu formación?</h3><p>Cuéntame qué necesita tu centro y diseño una propuesta solo para vosotros.</p></div>
+    <a class="btn" href="/#contacto">Contactar</a>
+  </div>
+</div>
+
+</main>
+
+<div class="velo" id="velo"><div class="ficha" role="dialog" aria-modal="true" id="ficha"></div></div>
+
+<script>
+{
+const ICON = {
+  proy:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  eval:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/></svg>',
+  narr:'<svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+  moch:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 5V3h6v2M8 14h8v4H8z"/></svg>',
+  dir:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg>',
+  pon:'<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>'
+};
+const LINEAS = [{"ico": "proy", "tag": "Proyectos", "t": "El enfoque de proyectos", "corta": "Situaciones reales de aprendizaje integradas en el currículo y al servicio de la comunidad.", "larga": "El enfoque de proyectos como marco de pensamiento para un aprendizaje activo y la creación de Situaciones Reales de Aprendizaje integradas en el currículo. El enfoque de proyectos debe armonizar los intereses de aprendizaje del alumnado, las exigencias del currículo y su capacidad para impactar en las escuelas y las comunidades que las habitan de forma natural. Por eso solo tiene sentido hablar de enfoque de proyectos cuando lo entendemos como un Servicio a la Comunidad. La formación debe adaptarse a las necesidades de cada centro y dotarles de herramientas para ello.", "plato": "Enfoque de proyectos"}, {"ico": "eval", "tag": "Evaluación", "t": "Modelos de evaluación auténtica y formativa", "corta": "Portafolios, rúbricas y rutinas de pensamiento. ¿Qué aporta la Inteligencia Artificial?", "larga": "Herramientas prácticas para evaluar: portafolios, rúbricas y rutinas de pensamiento aplicadas al aula. ¿Qué puede aportar la tecnología a la evaluación? ¿Cómo integrar la Inteligencia Artificial en los procesos humanos de evaluación docente? ¿Cómo integrar la evaluación en el proyecto educativo? La evaluación debe ser un eje que recorre todo el proyecto: los docentes necesitan evaluar, el alumnado que esta sea una herramienta de aprendizaje y mejora continua.", "plato": "Evaluación auténtica"}, {"ico": "narr", "tag": "Programación", "t": "Cómo pronarrar tus clases", "corta": "La programación didáctica al servicio del aprendizaje activo: aprendemos gracias a las historias.", "larga": "La programación didáctica al servicio del aprendizaje activo. Aprendemos gracias a las historias. La humanidad comenzó aprendiendo al calor de historias narradas frente a una hoguera. ¿Cómo programar un diseño didáctico comprometido con los intereses y necesidades de tu alumnado? ¿Cómo adaptar la programación didáctica a un modelo narrativo de la enseñanza? La clave de un proyecto educativo no está en motivar a tu alumnado, sino en convertirles en protagonistas de la aventura de aprender.", "plato": "Narrar el aprendizaje"}, {"ico": "moch", "tag": "Metodología", "t": "Herramientas prácticas: tecnología y creatividad", "corta": "Cómo llenar la mochila de recursos para disparar tu proyecto educativo.", "larga": "Cómo llenar la mochila de recursos para disparar tu proyecto educativo. ¿Qué aporta la Inteligencia Artificial a cada fase de un proyecto educativo? El día a día del cambio en tus clases exige que te ofrezcan herramientas sencillas para hacerlo: recursos técnicos, uso de la creatividad, dinámicas grupales y estructuras cooperativas sencillas de aprender y usar en tus clases. Cada fase de un proyecto educativo debe empezar con la mochila llena de actividades, recursos y materiales.", "plato": "Tecnología y creatividad"}, {"ico": "dir", "tag": "Estrategia", "t": "Dirección de proyectos de innovación educativa", "corta": "Para equipos directivos: liderazgo y gestión del cambio para que la innovación se sostenga.", "larga": "Formación destinada a equipos directivos y de coordinación pedagógica. Herramientas de liderazgo y gestión del cambio para implementar de forma sostenible proyectos de innovación, coordinar las diferentes etapas del centro y movilizar al claustro hacia un marco educativo común. Impulsar la innovación en un centro exige hacer equilibrios entre docentes, familias, alumnado, entidades y asociaciones. Supone demostrar que sumarse al cambio es sencillo y gratificante. La gestión de la ilusión, la red de relaciones personales e institucionales, la organización de funciones, la rendición de cuentas son tareas fundamentales para impulsar la gestión de tu centro.", "plato": "Dirección e innovación"}, {"ico": "pon", "tag": "Ponencias", "t": "Conferencias y encuentros pedagógicos", "corta": "Espacios de inspiración y reflexión para congresos, instituciones, familias y centros.", "larga": "Espacios de inspiración y reflexión colectiva sobre los nuevos retos de la educación del presente y el futuro. El enfoque de proyectos como motor de cambio en las escuelas que se comprometen con la inclusión. Charlas dinámicas orientadas a congresos, instituciones, familias y centros educativos, enfocadas en ofrecer razones, marcos teóricos claros y ejemplos reales para impulsar el cambio escolar. A lo largo de los años he tenido ocasión de participar en cursos y eventos en distintos países. En ellos he aprendido que es posible crear un espacio de reflexión y emoción compartida en torno a la educación que nos mueve.", "plato": "Conferencias"}];
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cont = document.getElementById('lineas');
+cont.innerHTML = LINEAS.map((l,i) => `<button class="linea" type="button" data-i="${i}">
+  <div class="top"><span class="ico">${ICON[l.ico]}</span><span class="n">0${i+1}</span></div>
+  <div class="tag">${esc(l.tag)}</div><h3>${esc(l.t)}</h3><p>${esc(l.corta)}</p><span class="mas">Ver ideas de partida →</span></button>`).join('');
+const velo = document.getElementById('velo'), ficha = document.getElementById('ficha');
+let origen = null;
+const abrir = i => {
+  const l = LINEAS[i];
+  ficha.innerHTML = `<button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+    <span class="ico">${ICON[l.ico]}</span><div class="tag">${esc(l.tag)}</div><h3>${esc(l.t)}</h3><p>${esc(l.larga)}</p>
+    <div class="alacarta">Esto es solo el punto de partida. Con tu centro decidimos qué contenidos, cuánto tiempo, en qué formato y con qué acompañamiento.</div>
+    <a class="btn" href="/#contacto">Diseñemos la vuestra</a>`;
+  velo.classList.add('ver'); ficha.querySelector('.cerrar').focus();
+  ficha.querySelector('.cerrar').addEventListener('click', cerrar);
+};
+const cerrar = () => { velo.classList.remove('ver'); if (origen) origen.focus(); };
+cont.addEventListener('click', e => { const b = e.target.closest('.linea'); if (b) { origen = b; abrir(+b.dataset.i); } });
+velo.addEventListener('click', e => { if (e.target === velo) cerrar(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+const cf=document.querySelector('.carta-flip');
+if(cf){const g=e=>{if(e.target.closest('a'))return;cf.classList.toggle('vuelta')};cf.addEventListener('click',g);cf.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g(e)}});}
+}
+</script>
 </body>
 </html>
