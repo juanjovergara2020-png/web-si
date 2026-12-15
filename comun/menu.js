@@ -15,7 +15,7 @@
   var MENU = [
     { texto: 'Acerca de mí',  enlace: '/#acerca-de-mi' },
     { texto: 'Formación',     enlace: '/formacion.html',                marca: ['/formacion'] },
-    { texto: 'Publicaciones', enlace: '/#publicaciones',                marca: ['/publicaciones', '/blog'] },
+    { texto: 'Publicaciones', enlace: '/#publicaciones',                marca: ['/publicaciones', '/blog', '/podcast'] },
     { texto: 'Vídeos',        enlace: '/#videos' },
     { texto: 'Imágenes',      enlace: '/#imagenes' },
     { texto: 'Proyectos',     enlace: '/proyectos/index-proyectos.html', marca: ['/proyectos'] }
