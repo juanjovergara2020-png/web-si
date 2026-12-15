@@ -2,6 +2,7 @@
 // Lee los posts de contenido/blog/*.md (los que crea Pages CMS) y escribe:
 //   blog/index.html          → listado con buscador y filtro
 //   blog/<post>/index.html   → una página por post
+//   blog/portada.json        → títulos del blog, totales y lecturas para la portada de la web
 // Netlify lo ejecuta solo en cada publicación (ver netlify.toml). No necesita instalar nada.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,7 @@ const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const ORIGEN = path.join(RAIZ, 'contenido/blog');
 const DESTINO = path.join(RAIZ, 'blog');
 const WEB = 'https://juanjovergara.com';
+const SUSCRIPCION = '<p class="suscripcion">¿Quieres recibir los nuevos textos en tu correo? <a href="https://abpproyectosparaeducar.substack.com" target="_blank" rel="noopener">Suscríbete en Substack</a></p>';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /* ---------- lectura de los posts ---------- */
@@ -118,6 +120,7 @@ function paginaPost(p, anterior, siguiente) {
 ${p.html}
   </article>
   ${p.etiquetas.length ? `<p class="post-etiquetas">${p.etiquetas.map(e => `<span>${esc(e)}</span>`).join('')}</p>` : ''}
+  ${SUSCRIPCION}
   <nav class="post-nav">
     ${siguiente ? `<a href="../${siguiente.slug}/">← ${esc(siguiente.titulo)}</a>` : '<span></span>'}
     ${anterior ? `<a href="../${anterior.slug}/">${esc(anterior.titulo)} →</a>` : '<span></span>'}
@@ -136,7 +139,8 @@ function paginaListado(posts) {
   const cuerpo = `
 <main class="listado">
   <h1 class="titulo-seccion">Blog</h1>
-  <p class="intro">Reflexiones sobre educación, ABP y aprendizaje, escritas a lo largo de los años.</p>
+  <p class="intro">Reflexiones sobre educación, enfoque de proyectos y aprendizaje, escritas a lo largo de los años.</p>
+  ${SUSCRIPCION}
   <div class="herramientas">
     <input type="search" class="buscador" id="buscar" placeholder="Buscar en el blog…" aria-label="Buscar en el blog">
     ${origenes.length > 1 ? `<select class="tipo" id="filtro" aria-label="Filtrar por blog de origen"><option value="">Todos (${posts.length})</option>${origenes.map(o => `<option value="${esc(o)}">${esc(o)} (${posts.filter(p => p.origen === o).length})</option>`).join('')}</select>` : ''}
@@ -170,7 +174,7 @@ function paginaListado(posts) {
   pintar();
 }
 </script>`;
-  return pagina({ titulo: 'Blog | Juanjo Vergara', descripcion: 'Blog de Juanjo Vergara: reflexiones sobre educación, aprendizaje basado en proyectos (ABP) y metodologías activas.', url: '/blog/', cuerpo, raiz: '../' });
+  return pagina({ titulo: 'Blog | Juanjo Vergara', descripcion: 'Blog de Juanjo Vergara: reflexiones sobre educación, enfoque de proyectos y metodologías activas.', url: '/blog/', cuerpo, raiz: '../' });
 }
 
 /* ---------- ejecución ---------- */
@@ -188,4 +192,13 @@ posts.forEach((p, i) => {
   fs.mkdirSync(path.join(DESTINO, p.slug), { recursive: true });
   fs.writeFileSync(path.join(DESTINO, p.slug, 'index.html'), paginaPost(p, posts[i + 1], posts[i - 1]));
 });
+// lo que necesita la portada: títulos del blog, cuántas publicaciones hay de cada tipo y las lecturas
+const publicaciones = JSON.parse(fs.readFileSync(path.join(RAIZ, 'publicaciones/publicaciones.json'), 'utf8'));
+const totales = {};
+publicaciones.forEach(p => { totales[p.tipo] = (totales[p.tipo] || 0) + 1; });
+fs.writeFileSync(path.join(DESTINO, 'portada.json'), JSON.stringify({
+  totales,
+  posts: posts.map(p => ({ t: p.titulo, s: p.slug })),
+  lecturas: publicaciones.filter(p => p.tipo === 'lectura' && p.apa).map(p => ({ titulo: p.titulo, autor: p.autor, corto: p.corto || p.resumen, resumen: p.resumen, apa: p.apa, enlace: p.enlace, pdf: !!p.pdf_directo })),
+}));
 console.log(`Blog generado: ${posts.length} posts publicados (${archivos.length - posts.length} borradores).`);

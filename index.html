@@ -4,7 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juanjo Vergara</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Web de Juanjo Vergara, docente y autor: formación, cursos, libros, artículos, blog y podcast sobre enfoque de proyectos, metodologías activas y educación.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juanjo Vergara">
+  <meta property="og:description" content="Web de Juanjo Vergara, docente y autor: formación, cursos, libros, artículos, blog y podcast sobre enfoque de proyectos, metodologías activas y educación.">
+  <meta property="og:url" content="https://juanjovergara.com/">
+  <meta property="og:image" content="https://juanjovergara.com/foto-juanjo.jpeg">
+  <link rel="canonical" href="https://juanjovergara.com/">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <style>
     :root {
@@ -460,6 +467,113 @@
       
       .form-box { padding: 30px 20px; }
     }
+    /* ── PUBLICACIONES: secciones, blog, podcast y lecturas, bajo las tres tarjetas ── */
+    .pub-mas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 50px 70px; margin-top: 48px; padding-top: 44px; border-top: 1px solid #ddd; align-items: start; }
+    .pub-card-img { aspect-ratio: 368 / 310; }
+    .pub-card-img img { height: 100% !important; }
+    .pub-mas a { text-decoration: none; }
+    .pub-mas button { font: inherit; }
+    .pub-mas > div { min-width: 0; }
+    .escaparate { position: relative; height: 290px; overflow: hidden; border-radius: 14px; background: #1a1a1a; }
+    .escaparate div { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+    .escaparate div.activa { opacity: 1; }
+    .escaparate img { position: absolute; top: 38px; left: 50%; width: 152px !important; height: 214px !important; object-fit: cover; object-position: top; border-radius: 4px; background: #fff; box-shadow: 0 12px 26px rgba(0,0,0,.45); transform: translateX(-50%) scale(.9); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+    .escaparate img:nth-child(2) { z-index: 2; }
+    .escaparate .activa img:nth-child(1) { transform: translateX(-50%) translateX(-128px) rotate(-7deg); }
+    .escaparate .activa img:nth-child(2) { transform: translateX(-50%) scale(1.06); }
+    .escaparate .activa img:nth-child(3) { transform: translateX(-50%) translateX(128px) rotate(7deg); }
+    .escaparate p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0 50px; text-align: center; font-size: 26px; font-weight: 300; line-height: 1.35; color: #fff; }
+    .pub-secciones { margin-top: 10px; }
+    .pub-secciones a { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 4px; border-bottom: 1px solid #ddd; font-size: 27px; font-weight: 300; line-height: 1.25; color: #1a1a1a; transition: color .2s; }
+    .pub-secciones a span { font-size: 18px; color: #5f5f5f; }
+    .pub-secciones a.activa, .pub-secciones a.activa span { color: var(--color-accent); }
+    .contador { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0 0 20px; }
+    .contador strong { font-size: 96px; font-weight: 300; line-height: .95; letter-spacing: -3px; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+    .contador span { font-size: 20px; color: #333; }
+    .rodillo { height: 300px; overflow: hidden; margin-bottom: 18px; -webkit-mask-image: linear-gradient(transparent,#000 12%,#000 88%,transparent); mask-image: linear-gradient(transparent,#000 12%,#000 88%,transparent); }
+    .rodillo ul { list-style: none; margin: 0; padding: 0; }
+    .rodillo.gira ul { animation: rodillo-sube 460s linear infinite; }
+    .rodillo:hover ul, .rodillo:focus-within ul { animation-play-state: paused; }
+    @keyframes rodillo-sube { to { transform: translateY(-50%); } }
+    .rodillo a { display: block; padding: 9px 0; border-bottom: 1px solid #e2e2e2; font-size: 18px; font-weight: 300; line-height: 1.35; color: #1a1a1a; transition: color .2s; }
+    .rodillo a:hover { color: #b3402e; }
+    .enlace-mas { display: inline-block; font-size: 14px; font-weight: 700; color: #b3402e; }
+    .enlace-mas:hover { text-decoration: underline; }
+    .pub-sep { margin-top: 34px; padding-top: 28px; border-top: 1px solid #ddd; }
+    #lecturas-portada { border-top: 0; padding-top: 0; }
+    .pod-bloque { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: center; }
+    .pod-bloque img { width: 150px !important; height: 150px !important; border-radius: 8px; box-shadow: 0 5px 14px rgba(0,0,0,.14); }
+    .pod-bloque small { font-size: 15px; color: #5f5f5f; }
+    .pod-bloque b { display: block; margin: 2px 0 6px; font-size: 22px; font-weight: 500; line-height: 1.25; color: #111; }
+    .pod-bloque p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #555; }
+
+    /* Fichas de lecturas */
+    .pub-mas .pub-rotulo { margin: 0 0 14px; font-size: 15px; color: #5f5f5f; }
+    .pila { position: relative; height: 200px; max-width: 440px; }
+    .lectura { position: absolute; inset: 0; display: flex; flex-direction: column; width: 100%; padding: 20px 22px 16px; border: 1px solid #ece3c4; border-radius: 4px; background: #fcf9eb; box-shadow: 0 3px 10px rgba(0,0,0,.07); color: inherit; text-align: left; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, box-shadow .3s; }
+    .lectura b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 10px; font-size: 16px; font-weight: 500; line-height: 1.3; color: #111; flex: none; }
+    .lectura i { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 -22px auto; padding: 10px 22px 0; border-top: 1px solid #f0b9b0; font-style: normal; font-size: 14px; line-height: 1.5; color: #555; }
+    .lectura small { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; line-height: 1.35; color: #666; }
+    .lectura small em { font-style: normal; font-weight: 500; color: #b3402e; white-space: nowrap; }
+    .lectura.l1 { transform: rotate(2.5deg) translate(10px,6px); }
+    .lectura.l2 { transform: rotate(-1.5deg) translate(4px,3px); }
+    .lectura.l3 { cursor: pointer; }
+    .lectura.l3:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.12); }
+    .lectura.fuera { transform: translate(110%,-10px) rotate(12deg) !important; opacity: 0; }
+    .lectura.oculta { opacity: 0; }
+    .pila-acciones { display: flex; gap: 20px; align-items: center; margin-top: 22px; flex-wrap: wrap; }
+    .boton-redondo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #cfcac2; border-radius: 22px; background: #fff; font-size: 14px !important; color: #444; cursor: pointer; transition: border-color .2s, color .2s; }
+    .boton-redondo:hover { border-color: #b3402e; color: #b3402e; }
+    .boton-redondo.lleno { background: var(--color-accent); border-color: var(--color-accent); color: #fff; font-weight: 500; text-decoration: none; }
+    .boton-redondo.lleno:hover { background: #b30000; color: #fff; }
+    .velo { position: fixed; inset: 0; z-index: 10000; background: rgba(20,20,20,.45); opacity: 0; pointer-events: none; transition: opacity .4s; }
+    .velo.ver { opacity: 1; pointer-events: auto; }
+    .volante { position: fixed; z-index: 10001; perspective: 1400px; transition: left .6s cubic-bezier(.2,.8,.2,1), top .6s cubic-bezier(.2,.8,.2,1), width .6s cubic-bezier(.2,.8,.2,1), height .6s cubic-bezier(.2,.8,.2,1); }
+    .volante[hidden] { display: none; }
+    .giro { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+    .vuelta .giro { transform: rotateY(180deg); }
+    .cara { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border: 1px solid #ece3c4; border-radius: 6px; background: #fcf9eb; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .cara.delante .lectura { border: 0; box-shadow: none; transition: none; }
+    .cara.detras { display: flex; flex-direction: column; overflow: auto; padding: 30px 34px 26px; transform: rotateY(180deg); }
+    .detras .tipo { margin: 0 0 6px; padding-right: 44px; font-size: 13px; color: #7a6628; }
+    .detras h3 { margin: 0 0 14px; padding-right: 20px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 300; line-height: 1.2; color: #111; text-wrap: balance; }
+    .detras .resumen { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #444; }
+    .cita { margin: 0 0 20px; padding: 14px 0; border: solid #f0b9b0; border-width: 1px 0; }
+    .cita b { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #7a6628; }
+    .cita p { margin: 0; padding-left: 2em; text-indent: -2em; font-size: 15px; line-height: 1.6; color: #222; overflow-wrap: anywhere; }
+    .cita a { color: #b3402e; }
+    .detras .acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: auto; }
+    .detras .cerrar { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 18px; color: #444; cursor: pointer; }
+    .copiado { font-size: 14px; color: #226a31; }
+    #publicaciones a:focus-visible, #publicaciones button:focus-visible, .volante :focus-visible { outline: 3px solid #1b6fc2; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .rodillo.gira { overflow: auto; } .rodillo.gira ul { animation: none; } .pub-mas *, .volante, .volante *, .velo { transition: none !important; } }
+    @media (max-width: 900px) {
+      /* las tres tarjetas, en línea, para que la sección no se alargue */
+      .pub-grid { gap: 12px; }
+      .pub-card { flex-direction: row; align-items: center; }
+      .pub-card-img { flex: 0 0 104px; align-self: stretch; aspect-ratio: auto; min-height: 104px; }
+      .pub-card-img img { width: 100% !important; height: 100% !important; }
+      .pub-card-body { padding: 14px 16px; }
+      .pub-card-body h3 { margin-bottom: 4px; font-size: 18px; }
+      .pub-card-body p { margin-bottom: 6px; line-height: 1.4; }
+      .pub-mas { display: block; margin-top: 30px; padding-top: 30px; }
+      .pub-mas > div + div { margin-top: 40px; }
+      .escaparate { height: 230px; }
+      .escaparate img { top: 32px; width: 116px !important; height: 164px !important; }
+      .escaparate .activa img:nth-child(1) { transform: translateX(-50%) translateX(-94px) rotate(-7deg); }
+      .escaparate .activa img:nth-child(3) { transform: translateX(-50%) translateX(94px) rotate(7deg); }
+      .escaparate p { padding: 0 30px; font-size: 21px; }
+      .pub-secciones a { font-size: 23px; }
+      .contador strong { font-size: 76px; }
+      .rodillo { height: 232px; }
+      .rodillo a { font-size: 17px; }
+      .pod-bloque { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
+      .pod-bloque img { width: 104px !important; height: 104px !important; }
+      .pod-bloque b { font-size: 18px; }
+      .pod-bloque p { display: none; }
+      .pila { margin-right: 14px; }
+      .cara.detras { padding: 26px 20px 20px; }
+    }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -503,15 +617,15 @@
     <h2 class="titulo-seccion">Publicaciones</h2>
     <div class="pub-grid">
       <a href="publicaciones/" class="pub-card">
-        <div class="pub-card-img"><img src="img-publicaciones.jpg" alt="Publicaciones"></div>
+        <div class="pub-card-img"><img loading="lazy" decoding="async" src="img-publicaciones.jpg" alt="Publicaciones"></div>
         <div class="pub-card-body">
           <h3>Publicaciones</h3>
-          <p>Libros y materiales sobre enfoque de proyectos y creatividad en el aula.</p>
+          <p>Cursos, libros, artículos y prólogos sobre enfoque de proyectos.</p>
           <span class="pub-card-link">Ver todo →</span>
         </div>
       </a>
       <a href="blog/" class="pub-card">
-        <div class="pub-card-img"><img src="img-blog.jpg" alt="Blog"></div>
+        <div class="pub-card-img"><img loading="lazy" decoding="async" src="img-blog.jpg" alt="Blog"></div>
         <div class="pub-card-body">
           <h3>Blog</h3>
           <p>Reflexiones sobre educación, aprendizaje y proyectos.</p>
@@ -519,7 +633,7 @@
         </div>
       </a>
       <a href="herramienta/" class="pub-card">
-        <div class="pub-card-img"><img src="img-herramienta.jpg" alt="Sello «Diseña tu proyecto · en construcción»"></div>
+        <div class="pub-card-img"><img loading="lazy" decoding="async" src="img-herramienta.jpg" alt="Sello «Diseña tu proyecto · en construcción»"></div>
         <div class="pub-card-body">
           <h3>Diseña tu proyecto</h3>
           <p>Herramienta gratuita para diseñar con tu IA proyectos de transformación social. En construcción.</p>
@@ -527,8 +641,52 @@
         </div>
       </a>
     </div>
+    <div class="pub-mas">
+      <div>
+        <div class="escaparate" id="escaparate" aria-hidden="true">
+          <div class="activa"><img src="publicaciones/libros/aprendo.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/libros/narrar.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/libros/un-aula.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div><img src="publicaciones/cursos/detonantes-situaciones-de-aprendizaje.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/cursos/oei-aprendizaje-basado-en-proyectos.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/cursos/sm-chile-aprendizaje-basado-en-proyectos.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div><img src="publicaciones/prologos/ambitos-para-el-aprendizaje.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/prologos/el-enfoque-integrado-en-educacion.jpg" alt="" loading="lazy" decoding="async"><img src="publicaciones/prologos/el-aula-viva.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div><p>Artículos en Cuadernos de Pedagogía, Periódico Escuela y otras revistas</p></div>
+        </div>
+        <nav class="pub-secciones" id="pub-secciones" aria-label="Secciones de publicaciones">
+          <a href="publicaciones/#libros" class="activa">Libros <span data-total="libro">8</span></a>
+          <a href="publicaciones/#cursos">Cursos <span data-total="curso">5</span></a>
+          <a href="publicaciones/#prologos">Prólogos <span data-total="prologo">5</span></a>
+          <a href="publicaciones/#articulos">Artículos <span data-total="articulo">149</span></a>
+        </nav>
+        <div class="pub-sep" id="lecturas-portada" hidden>
+          <p class="pub-rotulo">Lecturas que recomiendo</p>
+          <div class="pila" id="pila"></div>
+          <div class="pila-acciones">
+            <button class="boton-redondo" id="otra-lectura" type="button">Siguiente lectura</button>
+            <a class="enlace-mas" href="publicaciones/#lecturas">Ver todas →</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contador"><strong id="blog-total">223</strong><span>textos desde 2009</span></div>
+        <div class="rodillo" id="rodillo" hidden><ul></ul></div>
+        <a class="enlace-mas" href="blog/">Entrar en el blog →</a>
+
+        <div class="pub-sep pod-bloque">
+          <a href="podcast/" tabindex="-1" aria-hidden="true"><img src="podcast/piromanos-portada-700.jpg" alt="" loading="lazy" decoding="async"></a>
+          <div>
+            <small>Podcast</small>
+            <b>Pirómanos de la educación</b>
+            <p>Conversaciones breves para encender preguntas sobre educación. Marcos y Esther, cada episodio un tema.</p>
+            <a class="enlace-mas" href="podcast/">Escuchar el podcast →</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<div class="velo" id="velo"></div>
+<div class="volante" id="volante" role="dialog" aria-modal="true" aria-label="Lectura" hidden>
+  <div class="giro"><div class="cara delante" id="cara-delante"></div><div class="cara detras" id="cara-detras"></div></div>
+</div>
 
 <section id="videos">
   <div class="videos-inner">
@@ -777,7 +935,7 @@
       const grid = document.getElementById('insta-grid');
       if (grid) {
         files.forEach(f => {
-          grid.innerHTML += `<div class="insta-item" onclick="abrirModal('${f}')"><img src="fotos-web/thumbs/${f}" alt=""></div>`;
+          grid.insertAdjacentHTML('beforeend', `<div class="insta-item" onclick="abrirModal('${f}')"><img src="fotos-web/thumbs/${f}" alt="" loading="lazy" decoding="async" width="400" height="400"></div>`);
         });
       }
     } catch (e) { console.error('Error cargando listado.json:', e); }
@@ -801,6 +959,112 @@
     }
   }
 
+  // ── Publicaciones: secciones, blog y lecturas ──
+  // Los datos salen de blog/portada.json, que se genera solo en cada publicación (build/blog.mjs).
+  const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const escHTML = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  {
+    const pilas = document.getElementById('escaparate').children;
+    const lineas = [...document.querySelectorAll('#pub-secciones a')];
+    const ver = n => lineas.forEach((l, k) => { l.classList.toggle('activa', k === n); pilas[k].classList.toggle('activa', k === n); });
+    lineas.forEach((l, n) => { l.addEventListener('mouseenter', () => ver(n)); l.addEventListener('focus', () => ver(n)); });
+  }
+
+  async function initPublicaciones() {
+    let d;
+    try { d = await (await fetch('blog/portada.json')).json(); }
+    catch (e) { console.error('Error cargando blog/portada.json:', e); return; }
+    document.querySelectorAll('[data-total]').forEach(e => { if (d.totales[e.dataset.total]) e.textContent = d.totales[e.dataset.total]; });
+    // contador: sube hasta el total la primera vez que se ve
+    const num = document.getElementById('blog-total');
+    num.textContent = d.posts.length;
+    if (!QUIETO) new IntersectionObserver((es, io) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 1800)); num.textContent = Math.round(d.posts.length * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    }, { threshold: .6 }).observe(num);
+    // títulos del blog, en un rodillo que sube despacio y se para al pasar el ratón
+    const li = fuera => d.posts.map(p => `<li${fuera ? ' aria-hidden="true"' : ''}><a href="blog/${escHTML(p.s)}/"${fuera ? ' tabindex="-1"' : ''}>${escHTML(p.t)}</a></li>`).join('');
+    const rodillo = document.getElementById('rodillo');
+    rodillo.firstElementChild.innerHTML = li(false) + (QUIETO ? '' : li(true));
+    rodillo.hidden = false; rodillo.classList.add('gira');
+    if (d.lecturas.length) montarLecturas(barajar(d.lecturas));
+  }
+
+  function montarLecturas(lista) {
+    const espera = ms => new Promise(r => setTimeout(r, QUIETO ? 0 : ms));
+    const pila = document.getElementById('pila');
+    const velo = document.getElementById('velo'), vol = document.getElementById('volante');
+    const delante = document.getElementById('cara-delante'), detras = document.getElementById('cara-detras');
+    let pos = 0, abierta = null, ocupada = false;
+    const cara = l => `<b>${escHTML(l.titulo)}</b><i>${escHTML(l.corto)}</i><small><span>${escHTML(l.autor)}</span><em>Ver ficha</em></small>`;
+    const pintar = () => {
+      pila.innerHTML = [2, 1, 0].map((k, i) => {
+        const l = lista[(pos + k) % lista.length];
+        return i === 2 ? `<button type="button" class="lectura l3" aria-label="Ver la ficha de: ${escHTML(l.titulo)}">${cara(l)}</button>`
+          : `<div class="lectura l${i + 1}" aria-hidden="true">${cara(l)}</div>`;
+      }).join('');
+    };
+    pintar();
+    document.getElementById('lecturas-portada').hidden = false;
+    document.getElementById('otra-lectura').onclick = async () => {
+      if (ocupada) return;
+      ocupada = true;
+      pila.querySelector('.l3').classList.add('fuera');
+      await espera(380); pos = (pos + 1) % lista.length; pintar(); ocupada = false;
+    };
+    const colocar = r => ['left', 'top', 'width', 'height'].forEach(k => { vol.style[k] = r[k] + 'px'; });
+    const centro = () => {
+      const width = Math.min(620, innerWidth - 32), height = Math.min(520, innerHeight - 40);
+      return { left: (innerWidth - width) / 2, top: (innerHeight - height) / 2, width, height };
+    };
+    async function abrirLectura(boton) {
+      if (ocupada || abierta) return;
+      ocupada = true; abierta = boton;
+      const l = lista[pos];
+      delante.innerHTML = `<div class="lectura">${cara(l)}</div>`;
+      detras.innerHTML = `<button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+        <p class="tipo">${l.pdf ? 'Lectura · PDF descargable' : 'Lectura · enlace a la web'}</p>
+        <h3>${escHTML(l.titulo)}</h3>
+        <p class="resumen">${escHTML(l.resumen)}</p>
+        <div class="cita"><b>Cómo citarlo (APA 7)</b><p>${l.apa} <a href="${escHTML(l.enlace)}" target="_blank" rel="noopener">${escHTML(l.enlace)}</a></p></div>
+        <div class="acciones"><a class="boton-redondo lleno" href="${escHTML(l.enlace)}" target="_blank" rel="noopener">${l.pdf ? 'Descargar PDF' : 'Ir a la web'}</a>
+          <button class="boton-redondo copiar" type="button">Copiar cita</button><span class="copiado" role="status"></span></div>`;
+      detras.querySelector('.cerrar').onclick = cerrarLectura;
+      detras.querySelector('.copiar').onclick = async () => {
+        const tmp = document.createElement('div'); tmp.innerHTML = l.apa;
+        let aviso = 'Cita copiada';
+        try { await navigator.clipboard.writeText(tmp.textContent + ' ' + l.enlace); } catch (e) { aviso = 'No se pudo copiar'; }
+        detras.querySelector('.copiado').textContent = aviso;
+      };
+      colocar(boton.getBoundingClientRect()); vol.hidden = false; boton.classList.add('oculta');
+      vol.getBoundingClientRect();
+      velo.classList.add('ver'); colocar(centro());
+      await espera(250); vol.classList.add('vuelta');
+      await espera(500); detras.querySelector('.cerrar').focus({ preventScroll: true }); ocupada = false;
+    }
+    async function cerrarLectura() {
+      if (!abierta || ocupada) return;
+      ocupada = true;
+      vol.classList.remove('vuelta'); velo.classList.remove('ver');
+      await espera(350); colocar(abierta.getBoundingClientRect());
+      await espera(600); vol.hidden = true; abierta.classList.remove('oculta'); abierta.focus({ preventScroll: true }); abierta = null; ocupada = false;
+    }
+    pila.addEventListener('click', e => { const b = e.target.closest('.l3'); if (b) abrirLectura(b); });
+    velo.addEventListener('click', cerrarLectura);
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') cerrarLectura();
+      if (e.key === 'Tab' && abierta) {
+        const f = detras.querySelectorAll('a, button'), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    });
+    addEventListener('resize', () => { if (abierta) colocar(centro()); });
+  }
+
   // Cuando se llega desde otra página a una sección (por ejemplo /#contacto),
   // se espera a que estén colocados los vídeos y las imágenes y se va directo, sin animación.
   function irALaSeccion() {
@@ -808,7 +1072,7 @@
     const sec = id && document.getElementById(id);
     if (sec) sec.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
-  Promise.all([initVideos(), initInsta()]).then(() => requestAnimationFrame(irALaSeccion));
+  Promise.all([initVideos(), initInsta(), initPublicaciones()]).then(() => requestAnimationFrame(irALaSeccion));
 </script>
 </body>
 </html>
