@@ -15,6 +15,8 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 /* ---------- datos del podcast (se cambian aquí) ---------- */
 const NOMBRE = 'Pirómanos de la educación';
 const DESCRIPCION = 'Conversaciones breves para encender preguntas sobre educación. Marcos y Esther, cada episodio un tema.';
+// Nota bajo la presentación; la palabra «escríbeme» lleva al formulario de contacto
+const NOTA = 'Sus voces no son reales, lo que dicen sí. La IA me ayuda, el podcast es mío. Escucha y <a href="/#contacto">escríbeme</a>.';
 const PORTADA = '/podcast/piromanos-portada-700.jpg';
 const PORTADA_ALT = 'Pirómanos de la educación: una cerilla encendida sobre un pupitre';
 // Plataformas para suscribirse: solo aparecen las que tienen enlace.
@@ -70,6 +72,8 @@ const html = `<!DOCTYPE html>
   .pod-top { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; }
   .pod-top img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.10); display: block; }
   .pod-nombre { font-weight: 300; font-size: 30px; margin: 0 0 8px; color: #222; line-height: 1.25; }
+  .pod-top .intro:has(+ .pod-nota) { margin-bottom: 6px; }
+  .pod-nota a { color: #b3402e; font-weight: 500; }
   .suscribir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 30px; }
   .suscribir small { font-size: 13px; color: #666; margin-right: 4px; }
   .plat { border: 1px solid #ddd; border-radius: 999px; padding: 6px 13px; font-size: 13px; color: #555; text-decoration: none; transition: border-color .2s, color .2s; }
@@ -99,6 +103,7 @@ const html = `<!DOCTYPE html>
     <div>
       <h2 class="pod-nombre">${esc(NOMBRE)}</h2>
       <p class="intro">${esc(DESCRIPCION)}</p>
+      <p class="intro pod-nota">${NOTA}</p>
       ${filaSuscribir}
       ${tarjetas}
     </div>
