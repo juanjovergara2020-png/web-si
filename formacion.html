@@ -203,6 +203,34 @@ html{scroll-behavior:smooth}
 .sello-postal small{font-size:11px}
 .hueco{display:flex;align-items:center;justify-content:center;padding:10px 0 10px 60px}
 .hueco .etiqueta-f.peq{margin:0;transform:rotate(-6deg)}
+/* carta envejecida: papel con manchas, dobleces y bordes gastados; título, marco y adornos en granate */
+.carta{--granate:#7e1c13;background:none;box-shadow:none;isolation:isolate;padding:50px 42px 40px}
+.carta::before{inset:0;z-index:-1;border:0;
+ background:
+  linear-gradient(90deg,transparent 49.6%,rgba(80,45,15,.20) 49.9%,rgba(255,246,220,.45) 50.2%,transparent 50.9%),
+  linear-gradient(180deg,transparent 33%,rgba(80,45,15,.18) 33.25%,rgba(255,246,220,.42) 33.5%,transparent 34.1%),
+  linear-gradient(180deg,transparent 66.4%,rgba(80,45,15,.18) 66.65%,rgba(255,246,220,.42) 66.9%,transparent 67.5%),
+  radial-gradient(circle at 84% 13%,transparent 0 33px,rgba(110,55,20,.30) 35px 37px,rgba(110,55,20,.10) 39px,transparent 44px),
+  radial-gradient(ellipse at 10% 92%,rgba(105,55,18,.42),transparent 30%),
+  radial-gradient(ellipse at 96% 62%,rgba(115,62,22,.30),transparent 24%),
+  radial-gradient(ellipse at 4% 8%,rgba(105,55,18,.34),transparent 26%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .55 -.16'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .03' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .22 0 0 0 0 .08 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 45%,#ecd9ae 30%,#d9bd85 78%,#bf9a5e);
+ box-shadow:inset 0 0 26px rgba(78,40,10,.62),inset 0 0 80px rgba(110,62,20,.38);
+ filter:url(#papel-gastado) drop-shadow(0 16px 20px rgba(50,28,8,.38))}
+.carta::after{inset:17px;border:5px double var(--granate);opacity:.82;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.6'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.6'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");z-index:1}
+.carta .orla,.carta .raya,.carta .firma,.carta .plato .precio{color:var(--granate)}
+.carta .orla{font-size:24px}
+.carta h3{margin:8px -14px 2px;font-size:clamp(31px,3.35vw,38px);line-height:1.1;letter-spacing:0;color:var(--granate);text-shadow:0 1px 0 rgba(255,243,214,.55)}
+.carta .bajo{font-size:17px;color:#5a3519}
+.carta .raya::before,.carta .raya::after{border-top-color:rgba(126,28,19,.6)}
+.plato .puntos{border-bottom-color:rgba(126,28,19,.45)}
+.carta .pie{color:#5a3519}
+.carta .girar{color:#573414}
+.dorso-c h3{font-size:30px}
+.dorso-c h4{color:var(--granate)}
+.dorso-c .dc-scroll{inset:30px 28px;scrollbar-color:#a8765a transparent}
+@media(max-width:760px){.carta{padding:42px 28px 32px}.carta h3{font-size:clamp(27px,8.4vw,36px);margin-inline:-8px}.dorso-c .dc-scroll{inset:26px 22px}}
 a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px solid #1b6fc2;outline-offset:3px}
 @media(max-width:760px){.postales{grid-template-columns:1fr;gap:24px}.postal{grid-template-columns:minmax(0,1fr) 112px;min-height:180px}.postal .esquina{padding:14px}.hueco{padding:24px 0 10px 56px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -224,6 +252,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
       <p class="sub">No ofrezco cursos de catálogo. Cada formación se diseña desde cero a partir de lo que necesitan tu centro, tu equipo y tu alumnado: enfoque de proyectos, evaluación auténtica y metodologías activas para hacer el cambio desde la realidad de vuestras aulas.</p>
       <div class="hero-pie"><span class="sello"><i>✓</i>Ningún curso se repite: cada uno se diseña para vosotros</span><a href="#cursos">Mira cinco que ya he escrito ↓</a></div>
     </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="papel-gastado" x="-4%" y="-4%" width="108%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
     <div class="carta-flip" role="button" tabindex="0" aria-label="Dar la vuelta a la carta de formación"><div class="carta-giro">
   <div class="carta cara-c frente-c">
       <div class="orla">❦</div><h3>Carta de formación</h3>
