@@ -56,3 +56,8 @@ https://www.facebook.com/aprendoporquequiero
 https://www.facebook.com/metodologiasactiva
 
 http://aulamentor.es/es/cursos-mentor?jjj=1545651896873
+
+
+---
+
+*Publicado también en [Substack](https://abpproyectosparaeducar.substack.com/p/aprendizaje-basado-en-proyectos-como-b26).*

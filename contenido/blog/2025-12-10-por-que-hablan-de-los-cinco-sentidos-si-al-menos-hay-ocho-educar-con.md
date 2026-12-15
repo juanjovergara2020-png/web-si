@@ -98,3 +98,8 @@ La creatividad como actitud es una invitación a percibir la realidad con TODOS 
 - Plantea detonantes en tu clase que provoquen a tu alumnado
 - Viaja, sal a la calle
 - Fija la mirada de tu alumnado en cualquier aspecto cotidiano sobre el que
+
+
+---
+
+*Publicado también en [Substack](https://abpproyectosparaeducar.substack.com/p/por-que-hablan-de-los-cinco-sentidos).*

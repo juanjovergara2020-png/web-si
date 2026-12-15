@@ -34,3 +34,8 @@ Es la educación la que puede comprometer a las personas con el planeta, el diá
 Esta es una  forma muy poco tecnicista de entender la profesión del docente, pero que llena las escuelas de los mejores profesionales. Educadoras y educadores que sientan que su trabajo es un acto de compromiso con las personas. Aquellas que buscan construir un concepto de progreso a la medida de las personas y no los dineros, la colectividad y no la individualidad, el respeto a lo que tenemos delante y no su explotación.
 
 La educación solo será capaz de cambiar el mundo si dejamos que su acción se extienda a todos y todas las comunidades del planeta y no solo al interior de ese edificio-burbuja llamado Escuela. La buena noticia es que tenemos las aulas llenas de estos profesionales. Tan solo debemos confiar más en ellas y ellos. También dejar que hagan su importante labor. La necesitamos.
+
+
+---
+
+*Publicado también en [Substack](https://abpproyectosparaeducar.substack.com/p/la-escuela-burbuja).*

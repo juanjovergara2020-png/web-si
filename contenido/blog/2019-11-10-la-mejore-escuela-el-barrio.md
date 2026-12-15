@@ -39,3 +39,8 @@ Por supuesto también tuvieron que aprender a redactar, hacer multitud de operac
 Efectivamente hace un siglo Cossío decía algo que reprodujeron decenas de pensadores en educación —entre ellos Malaguzzi en la segunda mitad del siglo pasado— y que hoy seguimos diciendo los que —con mayor o menor acierto— hablamos de la educación que vivimos en las escuelas del siglo XXI.
 
 **Sin duda lo urgente no es hiper-conectar las escuelas con la nube. Lo necesario es conectarlas con el mundo. Empecemos por los barrios que habitan.**
+
+
+---
+
+*Publicado también en [Substack](https://abpproyectosparaeducar.substack.com/p/la-mejor-escuela-el-barrio).*
