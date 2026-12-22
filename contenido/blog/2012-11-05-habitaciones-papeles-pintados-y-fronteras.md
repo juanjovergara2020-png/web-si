@@ -5,7 +5,7 @@ image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHVoEWkZp1BNZ
 origen: "Socioculturales BB (2009-2014)"
 enlace_original: "https://socioculturalesbb.blogspot.com/2012/11/habitaciones-papeles-pintados-y.html"
 ---
-Hace algunos días **[María Acaso](http://mariaacaso.blogspot.com.es/)** me invitaba a un ciclo de encuentros que –organizado por el grupo de **[Pedagogías Invisibles](http://www.facebook.com/groups/294941014218/?fref=ts)-** reúne en grupos de discusión a personas que intercambian sobre algunos disparadores de ideas en torno a la educación. **El
+Hace algunos días **[María Acaso](http://mariaacaso.blogspot.com.es/)** me invitaba a un ciclo de encuentros que –organizado por el grupo de **Pedagogías Invisibles-** reúne en grupos de discusión a personas que intercambian sobre algunos disparadores de ideas en torno a la educación. **El
 proyecto lo han llamado HABITACIÓN e invita a diferentes agentes a
 reflexionar sobre las arquitecturas necesarias para un nuevo ecosistema
 de aprendizaje.** La propuesta se habitaba en el **Matadero de Madrid** y los disparadores –o temas propuestos y calendarizados- son a cual más sugerentes:

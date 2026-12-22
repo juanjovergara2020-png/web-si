@@ -51,9 +51,6 @@ https://www.juanjovergara.com/proyectos
 
 http://www.eduforics.com/es/juanjo-vergara-recomienda-10-las-mejores-paginas-metodologias-activas/
 
-https://www.facebook.com/aprendoporquequiero
-
-https://www.facebook.com/metodologiasactiva
 
 http://aulamentor.es/es/cursos-mentor?jjj=1545651896873
 

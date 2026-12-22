@@ -76,6 +76,5 @@ Queda pendiente un segundo post en que sitúe algunos de los momentos que descri
 
 **“La Ecuación del ABP. 5 + 2= ABP”**
 
-[**https://www.facebook.com/pages/Aprendo-porque-quiero/914698875256004?ref=tn\_tnmn**](http://www.facebook.com/pages/Aprendo-porque-quiero/914698875256004?ref=tn_tnmn)
 
 [#abp](https://juanjovergara.wixsite.com/juanjo/blog-1/hashtags/abp)
